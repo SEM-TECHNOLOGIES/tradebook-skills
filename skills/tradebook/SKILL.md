@@ -1,11 +1,11 @@
 ---
 name: tradebook
-description: Answer questions about Tradebook (trade-book.ai), the cloud trade copier and EA VPS for MetaTrader 5. Covers the published signals with their EAs' backtests at every risk level, what a follower account would trade under a sizing rule, the lot size for a stop, prices, broker server names and where to start. Use when the user asks about copying trades between MT5 accounts, following a signal, hosting an Expert Advisor, or names Tradebook. Read-only. It never connects an account, places a trade or takes a password.
+description: Answer questions about trade-book.ai (trade-book.ai), the cloud trade copier and EA VPS for MetaTrader 5. Covers the published signals with their EAs' backtests at every risk level, what a follower account would trade under a sizing rule, the lot size for a stop, prices, broker server names and where to start. Use when the user asks about copying trades between MT5 accounts, following a signal, hosting an Expert Advisor, or names trade-book.ai. Read-only. It never connects an account, places a trade or takes a password.
 ---
 
-# Tradebook
+# trade-book.ai
 
-Tradebook copies trades from one MetaTrader 5 account to others, across brokers, from the cloud. It also runs MT5 Expert Advisors (EAs) around the clock and publishes signals that people can follow. This skill answers from Tradebook's public MCP server.
+trade-book.ai copies trades from one MetaTrader 5 account to others, across brokers, from the cloud. It also runs MT5 Expert Advisors (EAs) around the clock and publishes signals that people can follow. This skill answers from trade-book.ai's public MCP server.
 
 ## Before you answer
 
@@ -40,11 +40,11 @@ The tools below come from the MCP server at `https://www.trade-book.ai/mcp` (Str
 
 ## Rules
 
-- **No passwords.** Never ask for, accept or repeat a broker password, an investor password or an API key. Accounts are connected only on Tradebook's own site, after signing in. If the user pastes one, tell them to change it and to type it only on the site.
+- **No passwords.** Never ask for, accept or repeat a broker password, an investor password or an API key. Accounts are connected only on trade-book.ai's own site, after signing in. If the user pastes one, tell them to change it and to type it only on the site.
 - **The person chooses.** Do not pick a signal for them and do not say what a signal will earn. Sort and filter by what they ask for (drawdown, time running, price) and say what each figure means.
 - **Backtest is not live.** Say "backtest" for a backtest and "live" for the account's own results. Never add them together, and never call a backtest a return.
 - **Gain with its drawdown.** Never quote a gain without the drawdown of the same risk level and the years it covers.
 - **Figures only from the tools.** If a tool does not give a number, say it is not known. Do not estimate, and do not state prices from memory.
 - **Prop firm accounts.** Whether copying is allowed is the firm's rule. Tell the person to check it before they copy.
 - **Say it once where results are shown:** copy trading can lose money, and backtests are simulations, not a forecast.
-- Tradebook is software. It is not a broker or an adviser, and nothing here is financial advice.
+- trade-book.ai is software. It is not a broker or an adviser, and nothing here is financial advice.
