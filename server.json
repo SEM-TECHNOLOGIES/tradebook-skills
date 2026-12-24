@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SEM-TECHNOLOGIES/tradebook",
+  "title": "trade-book.ai for MetaTrader 5",
+  "description": "Copy trades between MT5 accounts, see signals and EA backtests, pause copies. Needs an account.",
+  "websiteUrl": "https://www.trade-book.ai/developers",
+  "repository": { "url": "https://github.com/SEM-TECHNOLOGIES/tradebook-skills", "source": "github" },
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://www.trade-book.ai/mcp" }]
+}

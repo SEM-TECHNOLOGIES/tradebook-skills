@@ -1,0 +1,16 @@
+# The backtest check runs on its example with nothing installed, on the oldest Node it promises to work with.
+name: Check
+on:
+  push:
+  pull_request:
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 18
+      - run: node skills/mt5-backtest-check/scripts/check.mjs --example
+      - run: node skills/mt5-backtest-check/scripts/check.mjs --example --json | node -e "const r = JSON.parse(require('fs').readFileSync(0, 'utf8')); if (!r.example || r.checks.length < 5) process.exit(1)"
