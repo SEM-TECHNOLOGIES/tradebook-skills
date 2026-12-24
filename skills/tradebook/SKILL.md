@@ -1,50 +1,55 @@
 ---
 name: tradebook
-description: Answer questions about trade-book.ai (trade-book.ai), the cloud trade copier and EA VPS for MetaTrader 5. Covers the published signals with their EAs' backtests at every risk level, what a follower account would trade under a sizing rule, the lot size for a stop, prices, broker server names and where to start. Use when the user asks about copying trades between MT5 accounts, following a signal, hosting an Expert Advisor, or names trade-book.ai. Read-only. It never connects an account, places a trade or takes a password.
+description: Use a trade-book.ai account from an assistant - copy trades between MetaTrader 5 accounts at any broker, follow a published signal, or run an Expert Advisor around the clock without a VPS of one's own. Use when the user asks how to copy trades between MT5 accounts, what a follower account would trade under a sizing rule, what lot size a stop allows, how an EA's backtest looks at every risk level, how their trade-book.ai accounts and copies are doing, or wants a copy paused or resumed. Needs the user's trade-book.ai account. It never takes a broker password and never places a trade.
 ---
 
 # trade-book.ai
 
-trade-book.ai copies trades from one MetaTrader 5 account to others, across brokers, from the cloud. It also runs MT5 Expert Advisors (EAs) around the clock and publishes signals that people can follow. This skill answers from trade-book.ai's public MCP server.
+[trade-book.ai](https://www.trade-book.ai) copies trades from one MetaTrader 5 account to others, at any broker, from the cloud. It runs MT5 Expert Advisors (EAs) around the clock and publishes signals that people can follow. Its server for assistants answers as the account it is connected to, and only as that.
 
 ## Before you answer
 
-The tools below come from the MCP server at `https://www.trade-book.ai/mcp` (Streamable HTTP, no key, no sign-in). If they are not in your tool list, tell the user to add the server, then stop:
+The tools come from the MCP server `https://www.trade-book.ai/mcp` (Streamable HTTP, sign-in by OAuth). If they are not in your tool list, tell the user how to connect, then stop:
 
-- Claude: add a custom connector with that address.
-- Claude Code: `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`
-- Other MCP clients: point them at that address.
+- **Claude:** add a custom connector with that address, and sign in when it asks.
+- **Claude Code:** `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`, then `/mcp` to sign in.
+- **Another MCP client:** point it at that address. It finds the sign-in by itself (OAuth 2.1, PKCE, dynamic registration).
+- **A program of one's own:** a key from Settings, API and AI on the site, sent as `Authorization: Bearer`.
+
+No account yet: https://www.trade-book.ai/signup?utm_source=github&utm_medium=skill (the first live account is free for 7 days, without a card).
 
 ## Tools
 
 | Tool | Use it for |
 | --- | --- |
-| `search_docs` | How something works: connecting an account, sizing rules, protection, the EA VPS, publishing a signal |
+| `search_docs` | How something works: connecting an account, sizing, protection, running an EA, publishing a signal |
 | `list_brokers` | The broker's server name, as it is typed when an account is connected |
-| `get_pricing` | Current prices and trial terms |
-| `calculate_subscription` | The total for a number of live accounts |
+| `get_pricing`, `calculate_subscription` | Today's prices and trial, and the total for a number of accounts |
 | `simulate_copy` | What a follower would trade for a leader's trade under a sizing rule |
 | `calculate_lot_size` | The lot size at which a stop a given distance away loses a given share of a balance |
-| `get_setup_url` | The page where the person starts: connect own accounts, follow a signal, or try practice accounts |
-| `list_signals` | The published signals: each account's live results and, where its EA has one, the backtest at the signal's risk level |
-| `get_signal_tests` | One signal's EA at every risk level: gain a year, drawdown, what the start balance became, stop-outs, losing years |
+| `list_signals`, `get_signal_tests` | The published signals with their accounts' own results, and a signal's EA at every risk level in a backtest |
+| `get_my_account`, `list_my_accounts`, `list_my_copies`, `get_activity` | The user's own balance, trading accounts, copies and latest events |
+| `get_analysis` | The analysis of one of the user's accounts, or of a signal (that part is Premium) |
+| `set_copy_mode` | Pause or resume a copy, or let it only manage its open trades. Only with an app or key that may act |
+| `get_setup_url`, `get_site_link` | The page where the person connects an account, follows a signal, adds funds or buys Premium |
 
 ## What people ask, and the order of calls
 
-1. **Copy between my own accounts.** `simulate_copy` with their leader's trade and their sizing rule, then `calculate_subscription` for the cost, then `get_setup_url`.
-2. **Follow a signal.** `list_signals`. Show every signal that fits what they asked for, with its live results and its backtest. When they ask about risk, `get_signal_tests` for the one they name. They choose. Then `get_setup_url`.
-3. **Run my EA 24/7.** `search_docs` for the EA VPS, `get_pricing`, then `get_setup_url`.
+1. **Copy between my own accounts.** `simulate_copy` with the leader's trade and the sizing rule, `calculate_subscription` for the cost, then `get_setup_url`.
+2. **Follow a signal.** `list_signals`: show every one that fits what they asked for, the account's own results first, then the backtest. About risk: `get_signal_tests` for the one they name. They choose. Then `get_site_link`.
+3. **Run my EA without a VPS of my own.** `search_docs`, `get_pricing`, then `get_setup_url`.
 4. **How big should this trade be?** `calculate_lot_size`.
-5. **Earn from my trading or my EA.** `search_docs` for publishing a signal: the provider sets the price and is paid a share of each fee.
-6. **Which server do I type?** `list_brokers`.
+5. **How are my accounts?** `list_my_accounts`, `list_my_copies`, and `get_activity` for what happened.
+6. **Is my EA's backtest any good?** The skill `mt5-backtest-check` in this repository. It needs no account.
 
 ## Rules
 
-- **No passwords.** Never ask for, accept or repeat a broker password, an investor password or an API key. Accounts are connected only on trade-book.ai's own site, after signing in. If the user pastes one, tell them to change it and to type it only on the site.
-- **The person chooses.** Do not pick a signal for them and do not say what a signal will earn. Sort and filter by what they ask for (drawdown, time running, price) and say what each figure means.
-- **Backtest is not live.** Say "backtest" for a backtest and "live" for the account's own results. Never add them together, and never call a backtest a return.
-- **Gain with its drawdown.** Never quote a gain without the drawdown of the same risk level and the years it covers.
-- **Figures only from the tools.** If a tool does not give a number, say it is not known. Do not estimate, and do not state prices from memory.
-- **Prop firm accounts.** Whether copying is allowed is the firm's rule. Tell the person to check it before they copy.
-- **Say it once where results are shown:** copy trading can lose money, and backtests are simulations, not a forecast.
+- **No passwords.** Never ask for, accept or repeat a broker password, an investor password or a key. Accounts are connected on the site by the person. If somebody pastes one, tell them to change it.
+- **The person chooses.** Do not pick a signal for them, and do not say what a signal will earn.
+- **A backtest is not live.** Say "backtest" for a backtest and "live" for an account's own results. Never add them together.
+- **A gain with its drawdown,** at the same risk level and for the years it covers.
+- **Figures only from the tools.** Do not estimate, and do not state prices from memory.
+- **Ask before `set_copy_mode`.** It changes what is copied from that moment on. Say which copy and what will happen, and wait for a yes.
+- **Prop firm accounts.** Whether copying is allowed is the firm's rule: tell the person to check it first.
+- **Once, where results are shown:** copy trading can lose money, and backtests are simulations, not a forecast.
 - trade-book.ai is software. It is not a broker or an adviser, and nothing here is financial advice.

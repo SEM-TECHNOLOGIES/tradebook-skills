@@ -1,0 +1,12 @@
+{
+  "name": "trade-book",
+  "description": "Tools for MetaTrader 5 traders and EA developers, from trade-book.ai",
+  "owner": { "name": "trade-book.ai", "url": "https://www.trade-book.ai" },
+  "plugins": [
+    {
+      "name": "tradebook",
+      "source": "./",
+      "description": "Check an MT5 backtest report for what the tester does not say, and use a trade-book.ai account from Claude."
+    }
+  ]
+}

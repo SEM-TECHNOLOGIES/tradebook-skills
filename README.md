@@ -1,75 +1,89 @@
-# trade-book.ai for AI assistants
+# MetaTrader 5 tools for AI assistants
 
-[trade-book.ai](https://www.trade-book.ai) copies trades between MetaTrader 5 accounts from the cloud and runs MT5 Expert Advisors around the clock. This repository connects an AI assistant to it: the assistant can answer questions about the product, show the published signals with their EAs' backtests, and do the copy-trading sums.
+Two skills for Claude, Codex, Cursor and other assistants, from [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme):
 
-It reads; it never acts. No key, no sign-in, and it never asks for a broker password.
+| Skill | What it does | Needs |
+| --- | --- | --- |
+| [`mt5-backtest-check`](skills/mt5-backtest-check/SKILL.md) | Reads an MT5 Strategy Tester report and says what the tester does not: made-up prices, losses hidden in open trades, a lucky order, orders no broker fills, costs left out | Nothing. It runs on your computer and sends nothing |
+| [`tradebook`](skills/tradebook/SKILL.md) | Copies trades between MT5 accounts, shows signals with their backtests, runs EAs around the clock | A trade-book.ai account |
 
-## Ask it
+## Check a backtest
 
-- "Which signals are on trade-book.ai, and what are their EAs' backtests?"
-- "Show the backtest of one of them at every risk level."
-- "My leader trades 0.50 lots on a $20,000 account. What would a $3,000 follower trade in proportion?"
-- "What lot size risks 1% of $10,000 with a 50 pip stop on EURUSD?"
-- "What would 8 live accounts cost a month?"
-- "Which server name do I type for my broker?"
+Save the report in MetaTrader 5 (Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**) and ask your assistant "check this backtest". Or run it yourself:
+
+```bash
+node skills/mt5-backtest-check/scripts/check.mjs MyReport.html
+```
+
+```
+EXAMPLE, made-up numbers: Example EA, EURUSD H1, Jan 2015 to Dec 2025, 958 trades
+$1,000 became $22,185, +32.6% a year. Deepest fall 46.8%. 3 of 11 years with a loss.
+
+What the tester does not tell you: 2 to look at, 5 fine
+
+  LOOK     It stood 46.8% down with trades open
+           The balance alone shows 27.4%, because a loss counts there only when the trade is
+           closed. Your money feels the bigger one.
+  LOOK     Once 17 months without a new high
+           Aug 2024 to the end of the test, and still waiting. Would you have kept it running?
+  fine     Tested on real ticks
+  ...
+```
+
+What it looks at:
+
+- **Prices:** real ticks, or prices MetaTrader made up from bars
+- **Open trades:** how far the account stood down while the balance looked fine
+- **Luck:** the same weeks in 1,000 other orders
+- **A handful of trades:** how much of the growth the ten best made
+- **Size:** orders larger than a broker takes at once
+- **Costs:** commission and swap that were not counted
+- **Patience:** the longest time without a new high
+- **Another size:** the same trades at half, one and a half, and double the lots
+- **Year by year**
+
+The same check with a chart runs in the browser at [trade-book.ai/mt5-backtest-analyzer](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme). The file stays on your computer there too.
 
 ## Install
 
-**Claude.** Add a custom connector with the address `https://www.trade-book.ai/mcp`.
+**Claude Code**
 
-**Claude Code.**
+```
+/plugin install tradebook --marketplace SEM-TECHNOLOGIES/tradebook-skills
+```
+
+**Codex, Cursor and other assistants that read skills**
 
 ```bash
-claude mcp add --transport http tradebook https://www.trade-book.ai/mcp
 npx skills add SEM-TECHNOLOGIES/tradebook-skills
 ```
 
-**Cursor, Codex and other MCP clients.** Add the server to your MCP settings, or copy `.mcp.json` from this repository:
+**Claude on the web and in the app.** For your trade-book.ai account, add a custom connector with the address `https://www.trade-book.ai/mcp` and sign in when it asks.
 
-```json
-{
-  "mcpServers": {
-    "tradebook": { "type": "http", "url": "https://www.trade-book.ai/mcp" }
-  }
-}
-```
+**ChatGPT.** With developer mode on, create an app for `https://www.trade-book.ai/mcp/chatgpt` with OAuth.
 
-**ChatGPT.** With developer mode on, create an app for `https://www.trade-book.ai/mcp/chatgpt` with no authentication. That address leaves out the two tools that state prices.
+**Any other MCP client.** Copy [`.mcp.json`](.mcp.json) or point it at `https://www.trade-book.ai/mcp`.
 
-## Tools
+## With a trade-book.ai account
 
-| Tool | What it returns |
-| --- | --- |
-| `search_docs` | Passages from the public pages that match a search, with their addresses |
-| `list_brokers` | Broker server names, as they are typed when an account is connected |
-| `get_pricing` | The current public price and trial terms |
-| `calculate_subscription` | The total for a number of connected accounts |
-| `simulate_copy` | What a follower account would trade for a leader's trade under a sizing rule |
-| `calculate_lot_size` | The lot size at which a stop a given distance away loses a given share of a balance |
-| `get_setup_url` | The page where a person starts: connect own accounts, follow a signal, or try practice accounts |
-| `list_signals` | The published signals: each account's own results and, where its EA has one, the backtest at the signal's risk level |
-| `get_signal_tests` | A signal's EA at every risk level: gain a year, drawdown, what the start balance became, stop-outs and losing years |
+- "My leader trades 0.50 lots on a $20,000 account. What would my $3,000 account trade in proportion?"
+- "Which signals are published, and how do their EAs look in a backtest at a lower risk level?"
+- "How are my accounts, and what did my copies miss today?"
+- "Pause the copy into my prop firm account."
 
-Every tool is read-only. The server speaks Streamable HTTP (JSON-RPC 2.0), so any MCP client can use it, including an agent of your own.
+The assistant answers as your account and sees nothing of anybody else's. It cannot connect a broker account, open or close a trade, follow a signal or pay: you do those on the site. It never asks for a broker password.
 
-## For developers and EA authors
+## For EA developers
 
-- **Run your EA.** Upload the `.ex5`, start it on your account, and its page says whether it is healthy. No Windows server to rent or watch.
-- **Publish a signal.** Publish your account as a signal and set your own price. You keep 70% of every fee, paid out from $10.
-- **Build on it.** Use the tools above in your own bot, agent or app.
-
-Start at [trade-book.ai](https://www.trade-book.ai).
-
-## What it does not do
-
-- It has no tool that connects an account, starts or stops copying, places or closes a trade, or takes a payment.
-- It never asks for or accepts a broker password. Accounts are connected only on trade-book.ai itself, after signing in.
-- It returns no customer's data. Every answer is public information or a calculation on the numbers you pass.
+- **Show a backtest honestly.** The [check](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme) makes a page with your figures and your chart, for a forum or a customer. Your settings, your broker and your account stay with you.
+- **Run your EA** in the cloud, without a VPS to rent and watch. Its page says whether it is healthy. [How it works](https://www.trade-book.ai/ea-vps?utm_source=github&utm_medium=readme)
+- **Publish a signal.** You set the price and keep 70% of every fee. [How it works](https://www.trade-book.ai/providers?utm_source=github&utm_medium=readme)
+- **Recommend it.** 20% of the service fees of whoever signs up from your link goes to your balance. [How it works](https://www.trade-book.ai/partners?utm_source=github&utm_medium=readme)
 
 ## Risk
 
-Copy trading can lose money. Backtests are simulations, not a forecast. Past performance does not guarantee future results. trade-book.ai is software: it is not a broker or an investment adviser, and nothing here is financial advice.
+Copy trading can lose money. A backtest is simulated on past prices, with hindsight, and is not a forecast. trade-book.ai is software: it is not a broker or an investment adviser, and nothing here is financial advice.
 
 ## Licence
 
-MIT. © SEM Technologies LLC.
+MIT. © SEM Technologies LLC. MetaTrader is a trademark of MetaQuotes Ltd.; this project is not connected with it.
