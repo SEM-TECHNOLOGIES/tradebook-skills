@@ -1,8 +1,8 @@
 {
   "name": "tradebook",
   "displayName": "TradeBook - Copy Trading for MT5",
-  "version": "1.2.5",
-  "description": "Copy trading for MetaTrader 5 (MT5): plan copies between your accounts at any broker, work out lot sizes, look up what your prop firm allows, check an Expert Advisor's backtest, compare trading signals, and see how your accounts did as a chart. Claude places no trade itself.",
+  "version": "1.2.6",
+  "description": "Copy trading for MetaTrader 5. This MT5 trade copier works in the cloud: copy trades between your own accounts at any broker, each in its own size. There is more for forex, gold and index traders: a lot size calculator that finds the position size for your risk, prop firm rules on copying, a backtest check for your Expert Advisor (EA), trading signals to compare, and a chart of how your accounts did. Claude places no trade itself.",
   "author": { "name": "SEM Technologies LLC" },
   "homepage": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
   "license": "MIT",
