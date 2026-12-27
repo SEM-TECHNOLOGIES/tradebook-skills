@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "tradebook",
-      "source": "./plugins/tradebook",
+      "source": "./",
       "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, prop firm rules, backtest checks, signals, and your trade-book.ai accounts."
     }
   ]
