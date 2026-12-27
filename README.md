@@ -11,7 +11,7 @@ Connect MetaTrader 5 to Claude, ChatGPT or Cursor without a PC. [trade-book.ai](
 [Step by step, with what it can and can't do](https://www.trade-book.ai/guides/connect-mt5-to-claude?utm_source=github&utm_medium=readme)
 
 - **Claude Code:** `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`, then `/mcp` to sign in.
-- **ChatGPT:** with developer mode on, create an app for `https://www.trade-book.ai/mcp/chatgpt` with OAuth.
+- **ChatGPT** (on the web, if your plan offers it): [Plugins](https://chatgpt.com/plugins), **Add**, **Add custom MCP server**, with `https://www.trade-book.ai/mcp/chatgpt`. There it only reads.
 - **Cursor and any other MCP client:** copy [`.mcp.json`](.mcp.json) or point it at `https://www.trade-book.ai/mcp`.
 
 ## Two skills
