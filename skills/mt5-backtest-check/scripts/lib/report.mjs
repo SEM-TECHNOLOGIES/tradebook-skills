@@ -127,12 +127,14 @@ export function checkReport(rep) {
   const trades = deals.filter((d) => d.dir && d.dir !== 'in').length;
   const won = closes.filter((c) => c.net > 0).length;
 
-  // whether its orders grow with the balance: the shares of the balance then stay alike, else the amounts do
+  // whether its orders grow with the balance: the shares of the balance then stay alike, else the amounts do. An account
+  // that grows evenly has orders rise ** (2/3) as large in its last third as in its first, far less than a share of `rise`
+  // itself once it is three hundred times as large: from there on every such EA was told that its account was lost
   const ins = deals.filter((d) => d.dir === 'in' || (d.vol && !d.dir));
   const third = Math.max(1, Math.floor(ins.length / 3));
   const mean = (a) => a.reduce((s, d) => s + d.vol, 0) / Math.max(1, a.length);
   const rise = end / deposit;
-  const grows = rise < 1.5 || ins.length < 9 || mean(ins.slice(-third)) / Math.max(1e-9, mean(ins.slice(0, third))) > 1 + (rise - 1) * 0.15;
+  const grows = rise < 1.5 || ins.length < 9 || mean(ins.slice(-third)) / Math.max(1e-9, mean(ins.slice(0, third))) > Math.min(1 + (rise - 1) * 0.15, Math.cbrt(rise));
 
   // by weeks: a basket of orders stays together, only the order of the weeks is up to luck
   const wk = new Map(); let bal = deposit;
