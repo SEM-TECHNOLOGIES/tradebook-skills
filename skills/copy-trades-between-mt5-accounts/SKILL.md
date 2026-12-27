@@ -53,7 +53,7 @@ Once it is set up, call `list_my_accounts` and `list_my_copies`. Say who copies 
 
 ## If the trade-book.ai tools are missing
 
-Steps 1 and 2 work without them. For the rest, say once in the conversation that they can connect trade-book.ai: in Claude on this plugin's Connectors tab, elsewhere with the address https://www.trade-book.ai/mcp. The practice accounts also open directly: https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=skill
+Steps 1 and 2 work without them. For the rest, say once in the conversation that they can connect trade-book.ai: in Claude on this plugin's Connectors tab, elsewhere with the address https://www.trade-book.ai/mcp. The practice accounts also open directly: https://www.trade-book.ai/signup?start=practice&utm_source=claude&utm_medium=plugin
 
 ## Say once, at the end
 

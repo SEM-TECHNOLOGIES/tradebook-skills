@@ -1,6 +1,10 @@
 # trade-book.ai - Copy Trading for MT5
 
-One MetaTrader 5 account trades and your other accounts copy it, each in its own size and at any broker. [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme) does the copying in the cloud, so no computer and no VPS has to stay on. With this plugin you plan your copies, check them and keep an eye on your accounts in a chat with Claude.
+One MetaTrader 5 account trades and your other accounts copy it, each in its own size and at any broker. [trade-book.ai](https://www.trade-book.ai/?utm_source=claude&utm_medium=plugin) does the copying in the cloud, so no computer and no VPS has to stay on. With this plugin you plan your copies, check them and keep an eye on your accounts in a chat with Claude.
+
+![A practice account as a chart in Claude, with its gain and its deepest fall](account.png)
+
+*An example: a practice account over three months. Ask about your own account and Claude shows it like this.*
 
 ## Try it
 
@@ -29,7 +33,7 @@ With your trade-book.ai account:
 | compare-trading-signals | Shows published signals with their own results and their backtests, losing years included | Only for the deeper analysis |
 | trading-account-review | Shows your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
-The plugin also brings the trade-book.ai connector. Press **Connect** on the plugin's Connectors tab and sign in at trade-book.ai. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=readme): virtual money, no broker login, no card.
+The plugin also brings the trade-book.ai connector. Press **Connect** on the plugin's Connectors tab and sign in at trade-book.ai. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice&utm_source=claude&utm_medium=plugin): virtual money, no broker login, no card.
 
 ## What Claude can and can't do
 
@@ -50,9 +54,9 @@ Save the report in MetaTrader 5 (Strategy Tester, right-click the **Backtest** t
 - **Patience:** the longest time without a new high
 - **Another size:** the same trades at half, one and a half, and double the lots
 
-[The same check in your browser](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme) draws a chart as well. The file stays on your computer there.
+[The same check in your browser](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=claude&utm_medium=plugin) draws a chart as well. The file stays on your computer there.
 
-Is it your own EA? It can also [run in the cloud](https://www.trade-book.ai/ea-vps?utm_source=github&utm_medium=readme) or [be published as a signal](https://www.trade-book.ai/providers?utm_source=github&utm_medium=readme).
+Is it your own EA? It can also [run in the cloud](https://www.trade-book.ai/ea-vps?utm_source=claude&utm_medium=plugin) or [be published as a signal](https://www.trade-book.ai/providers?utm_source=claude&utm_medium=plugin).
 
 ## Your data
 

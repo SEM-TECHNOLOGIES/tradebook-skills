@@ -13,7 +13,7 @@ This works without an account.
 
 The user saves it in MetaTrader 5: Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**. An Excel file, a screenshot, the history of an account or the report of an optimization won't do, because they lack what the checks need. Say so and ask for the right file.
 
-You can't run code here? Send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=skill. The same check runs there in the browser, with a chart, and the file stays on their computer.
+You can't run code here? Send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=claude&utm_medium=plugin instead. The same check runs there in the browser, with a chart, and the file stays on their computer.
 
 ## 2. Read the file
 
@@ -55,7 +55,7 @@ The rows without a symbol before the first trade are the deposit. The balance af
 
 What reaches no limit is fine, and that is worth saying too. If the account was lost, leave out open trades, luck, patience and left open.
 
-**Luck, step by step.** A week runs from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%).
+**Luck, step by step.** A week runs from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%). Orders three times as large always count as growing.
 
 **A handful, step by step.** The growth of a close is the logarithm of (1 + its result ÷ the balance before it). Add up the ten largest and divide by the sum of all. Skip this check if that sum isn't above zero.
 
@@ -85,4 +85,4 @@ What the user should understand:
 - Few trades, or ten that made most of the growth: a longer test, or another market.
 - No commission in the test: add the broker's commission in the tester's settings and run it again.
 
-A page with the chart to show on a forum or to a customer: open the report at https://www.trade-book.ai/mt5-backtest-analyzer and press Share. It is free and shows neither the EA's settings nor the broker or the account.
+A page with the chart to show on a forum or to a customer: open the report at https://www.trade-book.ai/mt5-backtest-analyzer and press Share there, with a free account. The page shows neither the EA's settings nor the broker or the account.
