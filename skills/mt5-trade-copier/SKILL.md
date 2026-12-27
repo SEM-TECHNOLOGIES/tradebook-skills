@@ -1,5 +1,5 @@
 ---
-name: copy-trades-between-mt5-accounts
+name: mt5-trade-copier
 description: Plan copy trading from one MetaTrader 5 (MT5) account to others, also at another broker, and work out which size each account would trade. Use when someone looks for a trade copier, wants several MT5 accounts to trade the same, or asks what a trade becomes on a smaller or larger account.
 ---
 

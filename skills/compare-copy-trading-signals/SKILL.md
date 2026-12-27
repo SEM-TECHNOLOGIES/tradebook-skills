@@ -1,5 +1,5 @@
 ---
-name: compare-trading-signals
+name: compare-copy-trading-signals
 description: Compare the trading signals published on TradeBook by the results of their own accounts and by the backtest of the Expert Advisor behind them, losing years included. Use when someone looks for a signal to copy, wants to know which one is calmer or bolder, or asks for a signal's drawdown.
 ---
 

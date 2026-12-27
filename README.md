@@ -18,6 +18,7 @@ Right away, without an account:
 - "What lot size risks 1% of 5,000 dollars with a stop of 30 pips on EURUSD?"
 - "Does FTMO allow copying trades between my own accounts?"
 - "My leader trades 0.50 lots on 20,000 dollars. What would my account with 3,000 dollars trade?"
+- "Here are my trades. Start a journal and show me what costs me money." Attach the report from MetaTrader's History tab.
 - "Check this backtest." Attach the report from MetaTrader's Strategy Tester.
 
 With your trade-book.ai account:
@@ -31,11 +32,12 @@ With your trade-book.ai account:
 
 | Skill | What it does | Account needed |
 | --- | --- | --- |
-| lot-size-calculator | Finds the size at which your stop costs no more than you want to risk | No |
+| forex-lot-size-calculator | Finds the lot size at which your stop costs no more than you want to risk | No |
+| forex-trading-journal | Turns your MetaTrader history into a journal and shows which habits earn or cost you money | No |
 | prop-firm-copy-trading-rules | Looks up what your prop firm's own rules say about copying and about copiers from outside, with the source. [All firms in one list](https://www.trade-book.ai/prop-firms?utm_source=claude) | No |
-| mt5-backtest-check | Reads a Strategy Tester report and says what the tester doesn't | No |
-| copy-trades-between-mt5-accounts | Plans who leads, who follows and what each account would trade | Only to start copying |
-| compare-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
+| mt5-backtest-report-check | Reads a Strategy Tester report and says what the tester doesn't | No |
+| mt5-trade-copier | Plans who leads, who follows and what each account would trade | Only to start copying |
+| compare-copy-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
 | trading-account-review | Shows your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
 The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card.
@@ -45,6 +47,17 @@ The plugin also brings the TradeBook connector: press **Connect** on the plugin'
 Once connected, Claude can read your trading accounts, copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
 
 Claude can't open, change or close a trade, connect a broker account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees the access details of your broker account. A copy that is on goes on copying its leader's trades, the way you chose.
+
+## Keep a trading journal
+
+Save your trades in MetaTrader 5 (Toolbox, **History** tab, right-click, **Report**, then **Open XML** or **HTML**), attach the file and ask Claude to start a journal. You get:
+
+- **One table of all your trades,** with their costs and with room for why you took each one
+- **The figures that decide:** how often you win, what a win and a loss come to on average, and how often you need to win to break even
+- **Your habits:** going straight back in after a loss, larger sizes after a loss, losses held longer than wins, too many trades in a day
+- **A short review every week,** with one rule that you choose yourself
+
+Keep the file. Bring it back with your next report, and Claude adds the new trades and leaves your notes as they are.
 
 ## Check a backtest
 
@@ -65,7 +78,7 @@ Is it your own EA? It can also [trade in the cloud](https://www.trade-book.ai/ea
 
 ## Your data
 
-- The plugin is text, there is no program in it. To check a backtest, Claude does the arithmetic on your report in its own workspace. The report goes nowhere else.
+- The plugin is text, there is no program in it. For a journal or a check of a backtest, Claude does the arithmetic on your report in its own workspace. The report goes nowhere else.
 - To look up a prop firm or a signal, Claude may open public pages of the firm or of trade-book.ai.
 - Once connected, Claude sends trade-book.ai only what your question needs, such as which of your accounts it is about or the figures to calculate with, and gets the answer from your account. What Claude changed stands on your Activity page.
 - You can disconnect at any time, in Claude or at trade-book.ai.

@@ -19,6 +19,8 @@ Call `list_my_accounts` and `list_my_copies`. Begin with what needs a look: an a
 
 Money paid in or taken out isn't growth, and the figures leave it out. Past results are no forecast.
 
+The tools don't list every trade with its result. For that, and for the habits behind the trades, use the skill forex-trading-journal.
+
 ## A trade that wasn't copied
 
 Call `get_activity`, with a higher `limit` if it was a while ago. Give the reason as it stands there, in plain words, and what they can change on the site. `search_docs` explains a rule. Without an entry, say that you see no reason. Don't invent one.
