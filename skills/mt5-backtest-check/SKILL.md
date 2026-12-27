@@ -46,20 +46,20 @@ The rows without a symbol before the first trade are the deposit. The balance af
 | **Prices:** the share of real ones | | under 90%, or all made up |
 | **Open trades:** the fall with open trades minus the fall of the balance | 30 points or more | 12 points or more |
 | **Luck:** its weeks in 1,000 other orders. The fall that 95 of 100 of them stay under, against the fall of the weeks in their real order | 70% or more, or 10 of the 1,000 lose 90% | 10 points more than in the real order, and 1.35 times as much |
-| **A handful of trades:** the part of the growth that the ten best closes made | 60% or more | 30% or more. Or fewer than 30 closes in all |
+| **A handful of trades:** the part of the growth that the ten best closes made | 60% or more | 30% or more. With fewer than 30 closes in all always this column |
 | **Size:** the largest order | over 100 lots | over 50 lots |
 | **Costs** | | no commission in the whole test, or no swap although trades stayed open overnight |
 | **Patience:** the longest time without a new high of the balance, counted from the first trade on and up to the end of the period | 3 years or more | 1 year or more |
-| **Left open:** the loss of trades with the comment "end of test" | over 15% of the end | over 2% of the end |
+| **Left open:** what the trades with the comment "end of test" lost together | over 15% of the end | over 2% of the end |
 | **Late start:** the first trade after the first day of the period | | over 180 days |
 
-What reaches no limit is fine, and that is worth saying too. If the account was lost, leave out open trades, luck, patience and left open.
+What reaches no limit is fine, and that is worth saying too. If the account was lost, leave out open trades, luck, patience, left open and the other sizes.
 
-**Luck, step by step.** A week goes from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%). Orders three times as large always count as growing.
+**Luck, step by step.** A week goes from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%). Orders are the trades with the direction in. Orders three times as large always count as growing, and so do fewer than nine of them.
 
-**A handful, step by step.** The growth of a close is the logarithm of (1 + its result ÷ the balance before it). Add up the ten largest and divide by the sum of all. Skip this check if that sum isn't above zero.
+**A handful, step by step.** With fewer than 30 closes there is nothing to work out: say that they are too few to tell skill from luck. Otherwise the growth of a close is the logarithm of (1 + its result ÷ the balance before it). Add up the ten largest and divide by the sum of all. Skip this check if that sum isn't above zero.
 
-**At another size.** Multiply the result of each week by 0.5, 1.5 or 2 and take the account through the weeks in their real order. The deepest fall is the larger of two: the one you get, and the tested one times the size. From 95% on, the account is lost.
+**At another size.** Multiply the result of each week by 0.5, 1.5 or 2 and take the account through the weeks in their real order. Where the orders don't grow with the account, as defined under Luck, that means amounts of money here too: 10,000 that became 30,000 comes to 50,000 at double size, while multiplied percentages would show almost 90,000. The deepest fall is the larger of two: the one you get, and the tested one times the size. From 95% on, the account is lost.
 
 ## 5. Say what it means
 
