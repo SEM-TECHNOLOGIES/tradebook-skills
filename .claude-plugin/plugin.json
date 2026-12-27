@@ -1,7 +1,7 @@
 {
   "name": "tradebook",
   "displayName": "trade-book.ai - Copy Trading for MT5",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Copy trading for MetaTrader 5 (MT5): plan copies between your accounts at any broker, work out lot sizes, look up what your prop firm allows, check an Expert Advisor's backtest, compare trading signals, and see how your accounts did as a chart. Claude places no trade itself.",
   "author": { "name": "SEM Technologies LLC", "url": "https://www.trade-book.ai" },
   "homepage": "https://www.trade-book.ai/guides/connect-mt5-to-claude",

@@ -5,34 +5,80 @@ description: Check an MT5 backtest for what the Strategy Tester doesn't say by i
 
 # Check an MT5 backtest
 
-`scripts/check.mjs` in this skill's folder reads the report MetaTrader 5 saves and prints what it comes to. It needs Node 18 or newer and nothing else. It runs where you run it, on the user's computer or in the chat's own workspace, and sends nothing anywhere.
+A report holds every trade of the test, often thousands. Work it out with a few lines of code of your own, in your workspace, and never by reading along or by estimating. The file stays in the chat: don't send it anywhere.
+
+This works without an account.
 
 ## 1. Get the report
 
-The user saves it in MetaTrader 5: Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**. An Excel file, a screenshot or the history of an account does not work, and the script says so. A report of an optimization holds no trades.
+The user saves it in MetaTrader 5: Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**. An Excel file, a screenshot, the history of an account or the report of an optimization won't do, because they lack what the checks need. Say so and ask for the right file.
 
-## 2. Run the check
+You can't run code here? Send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=skill. The same check runs there in the browser, with a chart, and the file stays on their computer.
 
-```bash
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" REPORT.html          # to read
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" REPORT.html --json   # figures, checks and years as data
-node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --example            # an example with made-up numbers
-```
+## 2. Read the file
 
-If your app doesn't know `CLAUDE_SKILL_DIR`, put the folder of this file in its place.
+- MetaTrader writes UTF-16 with a byte order mark. It doesn't close every row and cell of its tables, so cut the text at each start of a row and of a cell.
+- The words are in the language of the terminal. The places are the same in every language.
+- Numbers have a blank between the thousands, as in 41 473.00.
 
-No Node there, or no way to run a script: send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=skill, where the same check runs in the browser. The file stays on their computer there too.
+| What | Where |
+| --- | --- |
+| Period | Reads like H1 (2015.01.01 - 2025.12.31): timeframe, first day, last day |
+| Prices | "History Quality". A percentage with words, such as 100% real ticks, is the share of real ones. A percentage alone means that all prices were made up |
+| Fall with open trades | The percentage in "Equity Drawdown Relative" |
+| Trades | The table of deals, the last one. A row belongs to it if it starts with a time and a whole number and has at least 12 cells: time, deal, symbol, type, direction, volume, price, order, commission, swap, profit, balance, comment |
 
-## 3. Say what it means
+The rows without a symbol before the first trade are the deposit. The balance after them is the start, and the balance of the last trade is the end, 0 if it is below zero. Compare: the start plus the report's "Total Net Profit" is the end. If it isn't, you read the file wrong.
 
-- Begin with what is marked `SERIOUS` (`bad`), then `LOOK`. Say it in the words of the output: they are exact.
-- Never give a gain without its deepest fall and the years it covers.
-- Say "backtest", never "return" or "profit made". No money was traded, and it is made with hindsight.
-- Do not say an EA will earn anything, and do not tell the user to trade it. If they ask whether it is good, say which checks it passed and which it did not.
-- "At another size" is worked out from the results of the weeks. The real test at that size can differ: suggest running it.
-- Figures only from the output. What the report does not hold, nobody knows.
+## 3. The figures
 
-## 4. What usually helps next
+- **Years:** from the first trade to the last day of the period, or to the last trade if the account was lost. Days ÷ 365.25.
+- **Gain a year:** (end ÷ start) to the power of (1 ÷ years), minus 1. For less than a year give the whole gain and the months.
+- **Deepest fall:** the larger of two: the fall with open trades from the report, and the largest fall of the balance below its highest point until then. If the account was lost, it is 100%.
+- **Closes:** every trade with a direction other than in. The result is profit + swap + commission of its row. What closes in the same second on one symbol counts as one close.
+- **Year by year:** the balance at the end of each year against the end of the year before.
+
+## 4. The checks
+
+| Check | Serious | Look at it |
+| --- | --- | --- |
+| **Account lost:** a comment that starts with "so" (stop out), or 5% of the start or less is left | always | |
+| **Prices:** the share of real ones | | under 90%, or all made up |
+| **Open trades:** the fall with open trades minus the fall of the balance | 30 points or more | 12 points or more |
+| **Luck:** its weeks in 1,000 other orders. The fall that 95 of 100 of them stay under, against the fall of the weeks in their real order | 70% or more, or 10 of the 1,000 lose 90% | 10 points more than in the real order, and 1.35 times as much |
+| **A handful of trades:** the part of the growth that the ten best closes made | 60% or more | 30% or more. Or fewer than 30 closes in all |
+| **Size:** the largest order | over 100 lots | over 50 lots |
+| **Costs** | | no commission in the whole test, or no swap although trades stayed open overnight |
+| **Patience:** the longest time without a new high of the balance, counted from the first trade on and up to the end of the period | 3 years or more | 1 year or more |
+| **Left open:** the loss of trades with the comment "end of test" | over 15% of the end | over 2% of the end |
+| **Late start:** the first trade after the first day of the period | | over 180 days |
+
+What reaches no limit is fine, and that is worth saying too. If the account was lost, leave out open trades, luck, patience and left open.
+
+**Luck, step by step.** A week runs from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%).
+
+**A handful, step by step.** The growth of a close is the logarithm of (1 + its result ÷ the balance before it). Add up the ten largest and divide by the sum of all. Skip this check if that sum isn't above zero.
+
+**At another size.** Multiply the result of each week by 0.5, 1.5 or 2 and take the account through the weeks in their real order. The deepest fall is the larger of two: the one you get, and the tested one times the size. From 95% on, the account is lost.
+
+## 5. Say what it means
+
+- First one line: from when to when, how many trades, the start and the end, the gain a year with the deepest fall, and how many years ended with a loss.
+- Then what is serious, then what to look at, then what is fine. One or two plain sentences each, with the figure.
+- Say "backtest", never "return" or "profit made". No money was traded, and a test is made with hindsight.
+- Don't say that an EA will earn anything, and don't tell the user to trade it. If they ask whether it is good, say which checks it passed and which it didn't.
+- What another size comes to is worked out from the weeks. The real test at that size can differ: suggest running it.
+- What the report doesn't hold, nobody knows.
+
+What the user should understand:
+
+- **Prices:** small targets are often hit on made-up prices and missed on real ones.
+- **Open trades:** the balance counts a loss only when the trade is closed. Their money feels the bigger fall.
+- **A handful:** without those ten there is little left, and such trades may not come again.
+- **Size:** many brokers take 100 lots at most in one order, some 50, and an order of that size moves the price. From the first such order on, the growth is on paper.
+- **Costs:** many brokers take about 7 dollars a lot. Accounts without commission pay through a wider spread.
+
+## 6. What usually helps next
 
 - Prices made up: test again with "Every tick based on real ticks".
 - It stood far down with trades open: test at half the size.

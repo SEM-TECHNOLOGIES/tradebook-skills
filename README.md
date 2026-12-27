@@ -56,7 +56,7 @@ Is it your own EA? It can also [run in the cloud](https://www.trade-book.ai/ea-v
 
 ## Your data
 
-- The skills are text. One of them, mt5-backtest-check, has a small script that reads the report you give it. The script sends nothing anywhere.
+- The plugin is text, there is no program in it. To check a backtest, Claude writes a few lines of code itself and runs them on your report in its own workspace. The report goes nowhere else.
 - To look up a prop firm or a signal, Claude may open public pages of trade-book.ai or of the firm.
 - Once connected, Claude sends trade-book.ai only what your question needs, such as which of your accounts it is about or the figures to calculate with, and gets the answer from your account. What Claude changed stands on your Activity page.
 - You can disconnect at any time, in Claude or at trade-book.ai under Settings, API and AI.

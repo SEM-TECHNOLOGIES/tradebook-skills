@@ -1,16 +1,17 @@
-# The backtest check runs on its example with nothing installed, on the oldest Node it promises to work with.
+# The plugin is text only: Claude's directory takes no program files. This holds it to that, and to JSON that can be read.
 name: Check
 on:
   push:
   pull_request:
 jobs:
-  example:
+  text:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 18
-      - run: node skills/mt5-backtest-check/scripts/check.mjs --example
-      - run: node skills/mt5-backtest-check/scripts/check.mjs --example --json | node -e "const r = JSON.parse(require('fs').readFileSync(0, 'utf8')); if (!r.example || r.checks.length < 5) process.exit(1)"
+      - name: No program files
+        run: |
+          other=$(git ls-files | grep -vE '(\.md|\.json|\.yml|\.png|LICENSE|\.gitignore)$' || true)
+          if [ -n "$other" ]; then echo "$other"; exit 1; fi
+      - name: JSON
+        run: git ls-files '*.json' | xargs -n1 python3 -m json.tool > /dev/null
