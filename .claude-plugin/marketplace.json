@@ -6,7 +6,7 @@
     {
       "name": "tradebook",
       "source": "./",
-      "description": "Check an MT5 backtest report for what the tester does not say, and use a trade-book.ai account from Claude."
+      "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, prop firm rules, backtest checks, signals, and your trade-book.ai accounts."
     }
   ]
 }

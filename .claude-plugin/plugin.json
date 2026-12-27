@@ -1,11 +1,16 @@
 {
   "name": "tradebook",
-  "displayName": "TradeBook for MetaTrader 5",
-  "version": "1.1.0",
-  "description": "Check an MT5 Strategy Tester report for what it does not say, and use a trade-book.ai account from Claude: copy trades between MetaTrader 5 accounts, look at signals and their backtests, pause and resume copies.",
-  "author": { "name": "trade-book.ai", "url": "https://www.trade-book.ai" },
-  "homepage": "https://www.trade-book.ai/developers",
+  "displayName": "trade-book.ai - Copy Trading for MT5",
+  "version": "1.2.0",
+  "description": "Copy trading for MetaTrader 5 (MT5): plan copies between your accounts at any broker, work out lot sizes, look up what your prop firm allows, check an Expert Advisor's backtest, compare trading signals, and see how your accounts did as a chart. Claude places no trade itself.",
+  "author": { "name": "SEM Technologies LLC", "url": "https://www.trade-book.ai" },
+  "homepage": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
   "repository": "https://github.com/SEM-TECHNOLOGIES/tradebook-skills",
   "license": "MIT",
-  "keywords": ["metatrader-5", "mt5", "backtest", "expert-advisor", "copy-trading", "trade-copier", "forex", "mcp"]
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
+  "supportUrl": "https://www.trade-book.ai/contact",
+  "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
+  "termsOfServiceUrl": "https://www.trade-book.ai/terms",
+  "keywords": ["copy trading", "trade copier", "mt5", "metatrader 5", "forex", "lot size", "position size", "prop firm", "trading signals", "backtest", "expert advisor", "mcp"]
 }

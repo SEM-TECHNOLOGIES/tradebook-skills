@@ -1,0 +1,66 @@
+---
+name: lot-size-calculator
+description: Work out the lot size of a forex, gold, index or CFD trade from the balance, the risk and the distance to the stop loss. Use when someone asks for a lot size or a position size, how much a trade would lose at its stop, or what a pip is worth at their size.
+---
+
+# Work out a lot size
+
+The answer is the largest size that loses no more than the person asked for when the stop is hit. It is arithmetic on their numbers. Whether to take the trade is theirs to decide.
+
+This works in any chat, without an account.
+
+## 1. Four numbers
+
+Take what they have said already and ask for the rest in one message:
+
+- **Balance,** with the currency of the account
+- **Risk,** in percent of the balance. An amount of money is fine too: amount ÷ balance × 100 is the percentage.
+- **Symbol**
+- **Stop:** the entry and the stop price, or the distance between them
+
+Never choose the risk for them. If they don't know, show the size at 0.5%, 1% and 2% and let them pick.
+
+## 2. The stop as a price distance
+
+| Symbol | Distance | Units in 1 lot |
+| --- | --- | --- |
+| Currency pairs such as EURUSD | 1 pip is 0.0001, so 30 pips are 0.0030 | 100,000 |
+| Pairs with the yen such as USDJPY | 1 pip is 0.01, so 40 pips are 0.40 | 100,000 |
+| Gold (XAUUSD) | in dollars. People mean different things by a pip of gold, so ask | usually 100 |
+| Silver, oil, indices and others | in the units of the price | differs from broker to broker |
+
+For anything but a currency pair, ask for the contract size. In MetaTrader 5 it stands under Market Watch, right-click the symbol, Specification. Until they have looked, show the result for one contract size as an example, 100 for gold or 1 for an index, and say that it changes with it.
+
+## 3. The currency
+
+The loss arises in the second currency of the pair: in yen for USDJPY, in dollars for XAUUSD. If the account is kept in another currency, you need the value of one unit in the account's currency. With USDJPY at 150 and an account in dollars that is 1 ÷ 150. Look the rate up or ask for it, and say which rate you used.
+
+## 4. Calculate
+
+If the trade-book.ai tools are there, call `calculate_lot_size` with `balance`, `risk_percent` and `stop_distance`. Add `contract_size`, `quote_to_account_rate`, `lot_step` and `min_lot` where they differ from 100,000, 1, 0.01 and 0.01.
+
+Without the tools:
+
+```
+loss of 1 lot    = stop distance × units in 1 lot × rate
+lots             = balance × risk % ÷ 100 ÷ loss of 1 lot, rounded down to 0.01
+loss at the stop = lots × loss of 1 lot
+worth of a pip   = lots × 1 pip × units in 1 lot × rate
+```
+
+Always round the size down. If you can run code, let it do the arithmetic. Then calculate back: the loss at the stop may not be more than the risk. A slip by one zero is the usual mistake, so compare with these:
+
+- A pip is worth 10 dollars with 1 lot of EURUSD, and 3.33 dollars with 0.50 lots of USDJPY at 150.
+- 5,000 dollars, 1%, EURUSD, 30 pips: 50 ÷ (0.0030 × 100,000) = 0.1667, so 0.16 lots. The stop costs 48 dollars.
+- 3,000 dollars, 1%, gold, a stop 6 dollars away: 30 ÷ (6 × 100) = 0.05 lots. The stop costs 30 dollars.
+- 200 dollars, 1%, EURUSD, 50 pips: 2 ÷ (0.0050 × 100,000) = 0.004, and that lot doesn't exist. The smallest, 0.01, would cost 5 dollars at the stop, 2.5% of the balance.
+
+## 5. Answer
+
+- The size and what it costs come first: "0.16 lots. If the stop is hit, you lose about $48, which is 0.96% of your balance." Then the working in one line, with the contract size and the rate you used.
+- If even the smallest lot risks more than they asked for, say so with its percentage. Don't round up.
+- Close with one sentence: spread, commission and slippage come on top, and a stop can be filled at a worse price.
+
+Don't suggest a direction, an entry or a target, and don't call a trade safe.
+
+Do they copy this trade to other accounts? What it becomes there is in the skill copy-trades-between-mt5-accounts. Other rules hold for a copy: it is rounded to the nearest step, and raised to the smallest lot unless they choose to skip it.

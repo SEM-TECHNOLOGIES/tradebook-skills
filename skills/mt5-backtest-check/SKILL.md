@@ -1,11 +1,11 @@
 ---
 name: mt5-backtest-check
-description: Check a MetaTrader 5 Strategy Tester report for what the tester does not say by itself - made-up prices instead of real ticks, losses that hide in open trades, the luck of a kind order, a handful of trades that carry everything, orders larger than a broker fills, missing commission and swap, years without a new high. Use when the user has an MT5 backtest or an Expert Advisor's test report (HTML), asks whether a backtest is real, reliable or overfitted, wants two EAs compared, or wants to know what the same trades would have done at half or double the size.
+description: Check an MT5 backtest for what the Strategy Tester doesn't say by itself, such as made-up prices, losses hidden in open trades, a handful of lucky trades, sizes no broker fills and missing costs. Use when someone has a Strategy Tester report (HTML), asks whether a backtest is real or overfitted, or compares two Expert Advisors.
 ---
 
 # Check an MT5 backtest
 
-`scripts/check.mjs` reads the report MetaTrader 5 saves and prints what it comes to. It needs Node 18 or newer and nothing else. It runs on the user's computer and sends nothing anywhere.
+`scripts/check.mjs` in this skill's folder reads the report MetaTrader 5 saves and prints what it comes to. It needs Node 18 or newer and nothing else. It runs where you run it, on the user's computer or in the chat's own workspace, and sends nothing anywhere.
 
 ## 1. Get the report
 
@@ -14,12 +14,14 @@ The user saves it in MetaTrader 5: Strategy Tester, right-click the **Backtest**
 ## 2. Run the check
 
 ```bash
-node scripts/check.mjs REPORT.html          # to read
-node scripts/check.mjs REPORT.html --json   # figures, checks and years as data
-node scripts/check.mjs --example            # an example with made-up numbers
+node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" REPORT.html          # to read
+node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" REPORT.html --json   # figures, checks and years as data
+node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --example            # an example with made-up numbers
 ```
 
-No Node on this computer: send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=skill, where the same check runs in the browser. The file stays on their computer there too.
+If your app doesn't know `CLAUDE_SKILL_DIR`, put the folder of this file in its place.
+
+No Node there, or no way to run a script: send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=skill, where the same check runs in the browser. The file stays on their computer there too.
 
 ## 3. Say what it means
 

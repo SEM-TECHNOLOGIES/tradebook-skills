@@ -1,52 +1,45 @@
-# MT5 MCP server in the cloud, and two skills for AI assistants
+# trade-book.ai - Copy Trading for MT5
 
-Connect MetaTrader 5 to Claude, ChatGPT or Cursor without a PC. [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme) keeps your MT5 account connected in the cloud. Your assistant reads its balance, open trades and history, and pauses your copies. It never sees your broker password and never places a trade.
+One MetaTrader 5 account trades and your other accounts copy it, each in its own size and at any broker. [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme) does the copying in the cloud, so no computer and no VPS has to stay on. With this plugin you plan your copies, check them and keep an eye on your accounts in a chat with Claude.
 
-## Connect MetaTrader 5 to Claude
+## Try it
 
-1. [Make an account](https://www.trade-book.ai/signup?utm_source=github&utm_medium=readme) and connect your MT5 account there: broker, account number, password. Or [start with two practice accounts](https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=readme): virtual money, no broker login.
-2. Open [trade-book.ai in Claude's connector directory](https://claude.ai/directory/connectors/trade-book-ai) and press **Connect**. It is listed there as a Community connector.
-3. Sign in, then ask: "Show the history of my account as a chart."
+Right away, without an account:
 
-[Step by step, with what it can and can't do](https://www.trade-book.ai/guides/connect-mt5-to-claude?utm_source=github&utm_medium=readme)
+- "What lot size risks 1% of $5,000 with a 30-pip stop on EURUSD?"
+- "Does FTMO allow copying trades between my own accounts?"
+- "My leader trades 0.50 lots on $20,000. What would my $3,000 account trade?"
+- "Check this backtest." Attach the report from MetaTrader's Strategy Tester.
 
-- **Claude Code:** `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`, then `/mcp` to sign in.
-- **ChatGPT** (on the web, if your plan offers it): [Plugins](https://chatgpt.com/plugins), **Add**, **Add custom MCP server**, with `https://www.trade-book.ai/mcp/chatgpt`. There it only reads.
-- **Cursor and any other MCP client:** copy [`.mcp.json`](.mcp.json) or point it at `https://www.trade-book.ai/mcp`.
+With your trade-book.ai account:
 
-## Two skills
+- "Show how my leading account did this year, with its deepest fall."
+- "Did my copies miss a trade today, and why?"
+- "Pause the copy into my prop firm account."
+- "Which signals had the calmest backtests? Show me their losing years too."
 
-For Claude, Codex, Cursor and other assistants:
+## What is inside
 
-| Skill | What it does | Needs |
+| Skill | What it does | Account needed |
 | --- | --- | --- |
-| [`mt5-backtest-check`](skills/mt5-backtest-check/SKILL.md) | Reads an MT5 Strategy Tester report and says what the tester does not: made-up prices, losses hidden in open trades, a lucky order, orders no broker fills, costs left out | Nothing. It runs on your computer and sends nothing |
-| [`tradebook`](skills/tradebook/SKILL.md) | Copies trades between MT5 accounts, shows signals with their backtests, runs EAs around the clock | A trade-book.ai account |
+| lot-size-calculator | Finds the size at which your stop costs no more than you want to risk | No |
+| prop-firm-copy-trading-rules | Looks up what your prop firm's own rules say about copying, with the source | No |
+| mt5-backtest-check | Reads a Strategy Tester report and says what the tester doesn't | No |
+| copy-trades-between-mt5-accounts | Plans who leads, who follows and what each account would trade | Only to start copying |
+| compare-trading-signals | Shows published signals with their own results and their backtests, losing years included | Only for the deeper analysis |
+| trading-account-review | Shows your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
+
+The plugin also brings the trade-book.ai connector. Press **Connect** on the plugin's Connectors tab and sign in at trade-book.ai. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=readme): virtual money, no broker login, no card.
+
+## What Claude can and can't do
+
+Once connected, Claude can read your trading accounts, copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
+
+Claude can't open, change or close a trade, connect a broker account, follow a signal, pay, or see a password. You do that yourself on trade-book.ai. A copy that is running goes on copying its leader's trades, the way you set it up.
 
 ## Check a backtest
 
-Save the report in MetaTrader 5 (Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**) and ask your assistant "check this backtest". Or run it yourself:
-
-```bash
-node skills/mt5-backtest-check/scripts/check.mjs MyReport.html
-```
-
-```
-EXAMPLE, made-up numbers: Example EA, EURUSD H1, Jan 2015 to Dec 2025, 958 trades
-$1,000 became $22,185, +32.6% a year. Deepest fall 46.8%. 3 of 11 years with a loss.
-
-What the tester does not tell you: 2 to look at, 5 fine
-
-  LOOK     It stood 46.8% down with trades open
-           The balance alone shows 27.4%, because a loss counts there only when the trade is
-           closed. Your money feels the bigger one.
-  LOOK     Once 17 months without a new high
-           Aug 2024 to the end of the test, and still waiting. Would you have kept it running?
-  fine     Tested on real ticks
-  ...
-```
-
-What it looks at:
+Save the report in MetaTrader 5 (Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**), attach it and ask Claude to check it. It looks at:
 
 - **Prices:** real ticks, or prices MetaTrader made up from bars
 - **Open trades:** how far the account stood down while the balance looked fine
@@ -56,39 +49,32 @@ What it looks at:
 - **Costs:** commission and swap that were not counted
 - **Patience:** the longest time without a new high
 - **Another size:** the same trades at half, one and a half, and double the lots
-- **Year by year**
 
-The same check with a chart runs in the browser at [trade-book.ai/mt5-backtest-analyzer](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme). The file stays on your computer there too.
+[The same check in your browser](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme) draws a chart as well. The file stays on your computer there.
 
-## Install the skills
+Is it your own EA? It can also [run in the cloud](https://www.trade-book.ai/ea-vps?utm_source=github&utm_medium=readme) or [be published as a signal](https://www.trade-book.ai/providers?utm_source=github&utm_medium=readme).
 
-**Claude Code**
+## Your data
 
-```
-/plugin install tradebook --marketplace SEM-TECHNOLOGIES/tradebook-skills
-```
+- The skills are text. One of them, mt5-backtest-check, has a small script that reads the report you give it. The script sends nothing anywhere.
+- To look up a prop firm or a signal, Claude may open public pages of trade-book.ai or of the firm.
+- Once connected, Claude sends trade-book.ai only what your question needs, such as which of your accounts it is about or the figures to calculate with, and gets the answer from your account. What Claude changed stands on your Activity page.
+- You can disconnect at any time, in Claude or at trade-book.ai under Settings, API and AI.
 
-**Codex, Cursor and other assistants that read skills**
+[Privacy](https://www.trade-book.ai/privacy) and [terms](https://www.trade-book.ai/terms) of trade-book.ai.
 
-```bash
-npx skills add SEM-TECHNOLOGIES/tradebook-skills
-```
+## Help
 
-## With a trade-book.ai account
+[Write to us](https://www.trade-book.ai/contact) or to info@trade-book.ai. Never send anybody your broker password.
 
-- "My leader trades 0.50 lots on a $20,000 account. What would my $3,000 account trade in proportion?"
-- "Which signals are published, and how do their EAs look in a backtest at a lower risk level?"
-- "How are my accounts, and what did my copies miss today?"
-- "Pause the copy into my prop firm account."
+## An MT5 MCP server for other assistants
 
-The assistant answers as your account and sees nothing of anybody else's. It cannot connect a broker account, open or close a trade, follow a signal or pay: you do those on the site. It never asks for a broker password.
+The server is in the cloud, so MetaTrader doesn't have to be open. It answers as your trade-book.ai account, after you sign in.
 
-## For EA developers
-
-- **Show a backtest honestly.** The [check](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme) makes a page with your figures and your chart, for a forum or a customer. Your settings, your broker and your account stay with you.
-- **Run your EA** in the cloud, without a VPS to rent and watch. Its page says whether it is healthy. [How it works](https://www.trade-book.ai/ea-vps?utm_source=github&utm_medium=readme)
-- **Publish a signal.** You set the price and keep 70% of every fee. [How it works](https://www.trade-book.ai/providers?utm_source=github&utm_medium=readme)
-- **Recommend it.** 20% of the service fees of whoever signs up from your link goes to your balance. [How it works](https://www.trade-book.ai/partners?utm_source=github&utm_medium=readme)
+- **Claude:** this plugin, or only the connector, [in Claude's directory](https://claude.ai/directory/connectors/trade-book-ai). [Step by step](https://www.trade-book.ai/guides/connect-mt5-to-claude?utm_source=github&utm_medium=readme)
+- **Claude Code:** `/plugin install tradebook --marketplace SEM-TECHNOLOGIES/tradebook-skills`
+- **ChatGPT:** `https://www.trade-book.ai/mcp/chatgpt`, which only reads. [Step by step](https://www.trade-book.ai/guides/connect-mt5-to-chatgpt?utm_source=github&utm_medium=readme)
+- **Cursor, Codex and any other MCP client:** `https://www.trade-book.ai/mcp`. [For developers](https://www.trade-book.ai/developers?utm_source=github&utm_medium=readme)
 
 ## Risk
 
@@ -96,4 +82,4 @@ Copy trading can lose money. A backtest is simulated on past prices, with hindsi
 
 ## Licence
 
-MIT. © SEM Technologies LLC. MetaTrader is a trademark of MetaQuotes Ltd.; this project is not connected with it.
+MIT. © SEM Technologies LLC, which runs trade-book.ai. MetaTrader is a trademark of MetaQuotes Ltd.; this project is not connected with it, nor with any prop firm.
