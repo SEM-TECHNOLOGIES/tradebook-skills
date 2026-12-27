@@ -76,9 +76,9 @@ Is it your own EA? It can also [trade in the cloud](https://www.trade-book.ai/ea
 
 [Write to us](https://www.trade-book.ai/contact). Please never put the access details of a broker account into a message, not even into one to us.
 
-## In other assistants
+## An MCP server for MT5 copy trading
 
-The connector is an MT5 MCP server in the cloud, so MetaTrader doesn't have to be open. It answers as your own trade-book.ai account, and it works in other assistants too. [How it works there](https://www.trade-book.ai/developers?utm_source=github)
+The connector is an MCP server for MetaTrader 5 in the cloud, so MetaTrader doesn't have to be open. It answers as your own trade-book.ai account, and it works in other assistants too. [How it works there](https://www.trade-book.ai/developers?utm_source=github)
 
 ## Risk
 
