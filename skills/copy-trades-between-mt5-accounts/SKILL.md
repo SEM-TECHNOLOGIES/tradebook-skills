@@ -5,11 +5,11 @@ description: Plan copy trading from one MetaTrader 5 (MT5) account to others, al
 
 # Copy trades between MT5 accounts
 
-One account leads and the others follow, each in its own size. TradeBook does the copying in the cloud: no computer and no VPS has to stay on, and nothing has to be added to MetaTrader.
+One account leads and the others follow, each in its own size. TradeBook does the copying in the cloud: no computer and no VPS has to stay on, and nothing has to be added to MetaTrader. It copies between MetaTrader 5 accounts only. MetaTrader 4 isn't available yet.
 
 ## 1. Understand the plan
 
-Ask in one message for what is missing: which account leads, which ones follow, at which brokers, and the balance of each. If one of them belongs to a prop firm, use the skill prop-firm-copy-trading-rules first.
+Ask in one message for what is missing: which account leads, which ones follow, at which brokers, and the balance of each. If one of them isn't on MetaTrader 5, say right away that TradeBook can't copy to or from it. If one of them belongs to a prop firm, use the skill prop-firm-copy-trading-rules first.
 
 ## 2. Show what each account would trade
 

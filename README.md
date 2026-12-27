@@ -1,6 +1,6 @@
 # TradeBook - Copy Trading for MT5
 
-One MetaTrader 5 account trades and your other accounts copy it, each in its own size and at any broker. TradeBook, at [trade-book.ai](https://www.trade-book.ai/?utm_source=claude), does the copying in the cloud, so no computer and no VPS has to stay on. With this plugin you plan your copies, check them and keep an eye on your accounts in a chat with Claude.
+One MetaTrader 5 account trades and your other MT5 accounts copy it, each in its own size and at any broker. TradeBook, at [trade-book.ai](https://www.trade-book.ai/?utm_source=claude), does the copying in the cloud, so no computer and no VPS has to stay on. With this plugin you plan your copies, check them and keep an eye on your accounts in a chat with Claude.
 
 An example, sized by balance:
 
@@ -32,7 +32,7 @@ With your trade-book.ai account:
 | Skill | What it does | Account needed |
 | --- | --- | --- |
 | lot-size-calculator | Finds the size at which your stop costs no more than you want to risk | No |
-| prop-firm-copy-trading-rules | Looks up what your prop firm's own rules say about copying, with the source | No |
+| prop-firm-copy-trading-rules | Looks up what your prop firm's own rules say about copying and about copiers from outside, with the source. [All firms in one list](https://www.trade-book.ai/prop-firms?utm_source=claude) | No |
 | mt5-backtest-check | Reads a Strategy Tester report and says what the tester doesn't | No |
 | copy-trades-between-mt5-accounts | Plans who leads, who follows and what each account would trade | Only to start copying |
 | compare-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
@@ -74,7 +74,7 @@ Is it your own EA? It can also [trade in the cloud](https://www.trade-book.ai/ea
 
 ## Help
 
-[Write to us](https://www.trade-book.ai/contact). Please never put the access details of a broker account into a message, also not into one to us.
+[Write to us](https://www.trade-book.ai/contact). Please never put the access details of a broker account into a message, not even into one to us.
 
 ## In other assistants
 
