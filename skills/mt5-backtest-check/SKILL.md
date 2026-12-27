@@ -5,7 +5,7 @@ description: Check an MT5 backtest for what the Strategy Tester doesn't say by i
 
 # Check an MT5 backtest
 
-A report holds every trade of the test, often thousands. Work it out with a few lines of code of your own, in your workspace, and never by reading along or by estimating. The file stays in the chat: don't send it anywhere.
+A report holds every trade of the test, often thousands. Calculate with code of your own, in your workspace, and never by reading along or by estimating. The file stays in the chat: don't send it anywhere.
 
 This works without an account.
 
@@ -13,17 +13,17 @@ This works without an account.
 
 The user saves it in MetaTrader 5: Strategy Tester, right-click the **Backtest** tab, **Report**, **HTML**. An Excel file, a screenshot, the history of an account or the report of an optimization won't do, because they lack what the checks need. Say so and ask for the right file.
 
-You can't run code here? Send the user to https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=claude&utm_medium=plugin instead. The same check runs there in the browser, with a chart, and the file stays on their computer.
+If you can't calculate with code here, say so instead of guessing. The MT5 backtest analyzer on TradeBook's website makes the same check in the browser, for free and with a chart, and the file stays on their computer.
 
 ## 2. Read the file
 
 - MetaTrader writes UTF-16 with a byte order mark. It doesn't close every row and cell of its tables, so cut the text at each start of a row and of a cell.
-- The words are in the language of the terminal. The places are the same in every language.
+- The words are in the language MetaTrader was set to. The places are the same in every language.
 - Numbers have a blank between the thousands, as in 41 473.00.
 
 | What | Where |
 | --- | --- |
-| Period | Reads like H1 (2015.01.01 - 2025.12.31): timeframe, first day, last day |
+| Period | The timeframe, such as H1, and in brackets the first and the last day, each as year, month and day with dots between |
 | Prices | "History Quality". A percentage with words, such as 100% real ticks, is the share of real ones. A percentage alone means that all prices were made up |
 | Fall with open trades | The percentage in "Equity Drawdown Relative" |
 | Trades | The table of deals, the last one. A row belongs to it if it starts with a time and a whole number and has at least 12 cells: time, deal, symbol, type, direction, volume, price, order, commission, swap, profit, balance, comment |
@@ -55,7 +55,7 @@ The rows without a symbol before the first trade are the deposit. The balance af
 
 What reaches no limit is fine, and that is worth saying too. If the account was lost, leave out open trades, luck, patience and left open.
 
-**Luck, step by step.** A week runs from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%). Orders three times as large always count as growing.
+**Luck, step by step.** A week goes from Monday to Sunday, and weeks without a trade don't count. Its result is the balance at its end ÷ the balance at its start, minus 1. Mix the weeks 1,000 times, take the account through each order and note its deepest fall. Use a fixed seed, so that the same report gives the same answer. Skip the check with fewer than 12 weeks. If the orders don't grow with the account, add amounts of money instead: that is so when the account grew by 50% or more and the average order of the last third is larger than that of the first third by less than 15% of this growth (account +200%, orders less than +30%). Orders three times as large always count as growing.
 
 **A handful, step by step.** The growth of a close is the logarithm of (1 + its result ÷ the balance before it). Add up the ten largest and divide by the sum of all. Skip this check if that sum isn't above zero.
 
@@ -67,7 +67,7 @@ What reaches no limit is fine, and that is worth saying too. If the account was 
 - Then what is serious, then what to look at, then what is fine. One or two plain sentences each, with the figure.
 - Say "backtest", never "return" or "profit made". No money was traded, and a test is made with hindsight.
 - Don't say that an EA will earn anything, and don't tell the user to trade it. If they ask whether it is good, say which checks it passed and which it didn't.
-- What another size comes to is worked out from the weeks. The real test at that size can differ: suggest running it.
+- What another size comes to is worked out from the weeks. The real test at that size can differ: suggest making it.
 - What the report doesn't hold, nobody knows.
 
 What the user should understand:
@@ -83,6 +83,6 @@ What the user should understand:
 - Prices made up: test again with "Every tick based on real ticks".
 - It stood far down with trades open: test at half the size.
 - Few trades, or ten that made most of the growth: a longer test, or another market.
-- No commission in the test: add the broker's commission in the tester's settings and run it again.
+- No commission in the test: enter the broker's commission in the tester and test again.
 
-A page with the chart to show on a forum or to a customer: open the report at https://www.trade-book.ai/mt5-backtest-analyzer and press Share there, with a free account. The page shows neither the EA's settings nor the broker or the account.
+A page with the chart to show on a forum or to a customer: open the report in the MT5 backtest analyzer on TradeBook's website and press Share there, with a free account. The page shows neither the EA's inputs nor the broker or the account.

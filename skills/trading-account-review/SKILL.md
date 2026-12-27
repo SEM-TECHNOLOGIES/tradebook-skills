@@ -1,11 +1,11 @@
 ---
 name: trading-account-review
-description: Read how the user's own MT5 accounts and copies on trade-book.ai are doing, with growth as a chart, the deepest fall, and copied and missed trades, and pause or resume a copy. Use when someone asks how their trading accounts are doing, why a trade was not copied, or to pause copying.
+description: Read how the user's own MT5 accounts and copies on TradeBook are doing, with growth as a chart, the deepest fall, and copied and missed trades, and pause or resume a copy. Use when someone asks how their trading accounts are doing, why a trade was not copied, or to pause copying.
 ---
 
 # How are my accounts?
 
-Everything here comes from the user's own trade-book.ai account. Figures come only from the tools.
+Everything here comes from the user's own TradeBook account. Figures come only from the tools.
 
 ## An overview
 
@@ -21,7 +21,7 @@ Money paid in or taken out isn't growth, and the figures leave it out. Past resu
 
 ## A trade that wasn't copied
 
-Call `get_activity`, with a higher `limit` if it was a while ago. Give the reason as it stands there, in plain words, and what they can change on the site. `search_docs` explains a rule. Without an entry, say that you see no reason. Don't make one up.
+Call `get_activity`, with a higher `limit` if it was a while ago. Give the reason as it stands there, in plain words, and what they can change on the site. `search_docs` explains a rule. Without an entry, say that you see no reason. Don't invent one.
 
 ## Pause or resume
 
@@ -41,8 +41,8 @@ If `set_copy_mode` is missing, this connection may only read. They pause on the 
 
 ## What you can't do
 
-You can't open, change or close a trade, connect an account, follow a signal or pay. `get_site_link` gives the page where they do it. Never ask for a password.
+You can't open, change or close a trade, connect an account, follow a signal or pay. `get_site_link` gives the page where they do it. Never ask for broker sign-in details.
 
 ## If nothing is connected yet
 
-`get_setup_url` with the `goal` practice leads to two accounts with virtual money. If the trade-book.ai tools are missing, say once in the conversation that they can connect trade-book.ai: in Claude on this plugin's Connectors tab, elsewhere with the address https://www.trade-book.ai/mcp
+`get_setup_url` with the `goal` practice leads to two accounts with virtual money. If the TradeBook tools are missing, say once in the conversation that they can connect TradeBook on this plugin's Connectors tab.

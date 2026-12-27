@@ -1,12 +1,12 @@
 {
   "name": "trade-book",
-  "description": "Tools for MetaTrader 5 traders and EA developers, from trade-book.ai",
-  "owner": { "name": "trade-book.ai", "url": "https://www.trade-book.ai" },
+  "description": "Tools for MetaTrader 5 traders and EA developers, from TradeBook",
+  "owner": { "name": "SEM Technologies LLC" },
   "plugins": [
     {
       "name": "tradebook",
       "source": "./",
-      "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, prop firm rules, backtest checks, signals, and your trade-book.ai accounts."
+      "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, prop firm rules, backtest checks, signals, and your own TradeBook accounts."
     }
   ]
 }
