@@ -1,6 +1,6 @@
 ---
 name: compare-trading-signals
-description: Compare the trading signals published on trade-book.ai by the results of their own accounts and by the backtest of the Expert Advisor behind them, losing years included. Use when someone looks for a signal to copy, wants to know which one is calmer or bolder, or asks for a signal's drawdown.
+description: Compare the trading signals published on TradeBook by the results of their own accounts and by the backtest of the Expert Advisor behind them, losing years included. Use when someone looks for a signal to copy, wants to know which one is calmer or bolder, or asks for a signal's drawdown.
 ---
 
 # Compare trading signals
@@ -17,9 +17,9 @@ Don't ask for their income, savings or plans.
 
 ## 2. Show each in the same order
 
-1. Name and publisher. If the publisher is the owner of the site, say so.
+1. Name and publisher. If the publisher is TradeBook's owner, say so.
 2. The signal's own account: gain, deepest fall, days and trades. Say when it is a demo account, and when it is too young to tell anything.
-3. The backtest: gain a year together with the deepest fall, at the risk level the signal runs at, and the years it covers.
+3. The backtest: gain a year together with the deepest fall, at the risk level the signal trades at, and the years it covers.
 
 The account and the backtest are two different things. Never add them up, and never call a backtest a return or a profit made.
 
@@ -37,6 +37,8 @@ A very large end sum in a backtest comes from growing sizes that no broker fills
 
 Don't say that a signal is right for them, that it will go on like this or what it will earn. Say once, at the end: a backtest is simulated on past prices, copy trading can lose money, and nobody should use money they can't afford to lose.
 
-## If the trade-book.ai tools are missing
+## If the TradeBook tools are missing
 
-All signals are public at https://www.trade-book.ai/signals, and each has a page of its own there: its publisher, every year of its backtest and the other sizes of the same EA. Open the pages of those you compare, because the losing years stand only there. If a page can't be opened directly, search the web for trade-book.ai and the signal's name. Say once in the conversation that they can connect trade-book.ai: in Claude on this plugin's Connectors tab, elsewhere with the address https://www.trade-book.ai/mcp
+Then you have no figures, and none may come from memory. Say once in the conversation that they can connect TradeBook on this plugin's Connectors tab: a free account is enough to compare all signals here. TradeBook's website also shows every signal to everybody, each on a page of its own with every year of its backtest.
+
+If they paste figures of a signal, put them in the order of step 2 and ask for the years with a loss when they are missing.

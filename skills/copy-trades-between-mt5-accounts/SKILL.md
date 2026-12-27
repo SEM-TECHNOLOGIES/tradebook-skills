@@ -5,7 +5,7 @@ description: Plan copy trading from one MetaTrader 5 (MT5) account to others, al
 
 # Copy trades between MT5 accounts
 
-One account leads and the others follow, each in its own size. trade-book.ai does the copying in the cloud: no computer and no VPS has to stay on, and nothing is installed in MetaTrader.
+One account leads and the others follow, each in its own size. TradeBook does the copying in the cloud: no computer and no VPS has to stay on, and nothing has to be added to MetaTrader.
 
 ## 1. Understand the plan
 
@@ -19,11 +19,7 @@ Ask in one message for what is missing: which account leads, which ones follow, 
 | `multiplier` | the leader's lots times a factor | the accounts are alike, or should differ on purpose |
 | `fixed` | the same lot every time | the follower should never trade more than that |
 
-Work it out for a usual trade of theirs and for their largest one. With the tools, call `simulate_copy` with `leader_lots` and `sizing`, and with `leader_balance` and `follower_balance` or a `value`. Without them:
-
-```
-in proportion = leader's lots × follower's balance ÷ leader's balance, rounded to the nearest 0.01
-```
+Work it out for a usual trade of theirs and for their largest one. With the tools, call `simulate_copy` with `leader_lots` and `sizing`, and with `leader_balance` and `follower_balance` or a `value`. Without them: in proportion means the leader's lots × the follower's balance ÷ the leader's balance, rounded to the nearest 0.01.
 
 An example: 0.50 lots on 20,000 dollars become 0.08 lots on 3,000 dollars.
 
@@ -40,20 +36,20 @@ Prices come only from `get_pricing` and `calculate_subscription`, never from mem
 
 ## 4. Start
 
-- **To try it:** `get_setup_url` with the `goal` practice. It opens two accounts with virtual money and copies trades from one to the other. No broker login and no card.
-- **With their own accounts:** `get_setup_url` with the `goal` own. They type the account number and the password on trade-book.ai and nowhere else. `list_brokers` finds the exact name of a broker's server.
+- **To try it:** `get_setup_url` with the `goal` practice. It opens two accounts with virtual money and copies trades from one to the other. No broker account and no card.
+- **With their own accounts:** `get_setup_url` with the `goal` own. They enter their broker sign-in details on TradeBook's website and nowhere else. `list_brokers` finds the exact name of a broker's server.
 
-Never ask for a password, and don't repeat one. If somebody pastes one, tell them to change it.
+Never ask for broker sign-in details. If somebody pastes them, don't repeat them, and tell them to change them at the broker.
 
-You can't connect an account or start a new copy yourself. Give the address and say what they will see there.
+You can't connect an account or start a new copy yourself. Give them the page and say what they will see there.
 
 ## 5. Check it
 
 Once it is set up, call `list_my_accounts` and `list_my_copies`. Say who copies whom, in which size, and whether both accounts are connected. Trades that were open before the copy began are not copied by themselves.
 
-## If the trade-book.ai tools are missing
+## If the TradeBook tools are missing
 
-Steps 1 and 2 work without them. For the rest, say once in the conversation that they can connect trade-book.ai: in Claude on this plugin's Connectors tab, elsewhere with the address https://www.trade-book.ai/mcp. The practice accounts also open directly: https://www.trade-book.ai/signup?start=practice&utm_source=claude&utm_medium=plugin
+Steps 1 and 2 work without them. For the rest, say once in the conversation that they can connect TradeBook on this plugin's Connectors tab. A free account is enough to begin, and it can start with two practice accounts and virtual money.
 
 ## Say once, at the end
 
