@@ -6,7 +6,7 @@
     {
       "name": "tradebook",
       "source": "./",
-      "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, prop firm rules, backtest checks, signals, and your own TradeBook accounts."
+      "description": "Copy trading for MetaTrader 5: copies between accounts, lot sizes, a trading journal, prop firm rules, backtest checks, signals, and your own TradeBook accounts."
     }
   ]
 }

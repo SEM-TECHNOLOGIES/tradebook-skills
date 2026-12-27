@@ -1,5 +1,5 @@
 ---
-name: mt5-backtest-check
+name: mt5-backtest-report-check
 description: Check an MT5 backtest for what the Strategy Tester doesn't say by itself, such as made-up prices, losses hidden in open trades, a handful of lucky trades, sizes no broker fills and missing costs. Use when someone has a Strategy Tester report (HTML), asks whether a backtest is real or overfitted, or compares two Expert Advisors.
 ---
 

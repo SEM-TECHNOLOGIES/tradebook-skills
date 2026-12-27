@@ -1,5 +1,5 @@
 ---
-name: lot-size-calculator
+name: forex-lot-size-calculator
 description: Work out the lot size of a forex, gold, index or CFD trade from the balance, the risk and the distance to the stop loss. Use when someone asks for a lot size or a position size, how much a trade would lose at its stop, or what pips are worth at their size.
 ---
 
@@ -61,4 +61,4 @@ Always round the size down. If you can calculate with code, let it do the arithm
 
 Don't suggest a direction, an entry or a target, and don't call a trade safe.
 
-Do they copy this trade to other accounts? What it becomes there is in the skill copy-trades-between-mt5-accounts. Other rules hold for a copy: it is rounded to the nearest step, and raised to the smallest lot unless they choose to skip it.
+Do they copy this trade to other accounts? What it becomes there is in the skill mt5-trade-copier. Other rules hold for a copy: it is rounded to the nearest step, and raised to the smallest lot unless they choose to skip it.
