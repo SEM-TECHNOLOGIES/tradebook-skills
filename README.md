@@ -38,13 +38,13 @@ With your trade-book.ai account:
 | compare-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
 | trading-account-review | Shows your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
-The plugin also brings the TradeBook connector. Press **Connect** on the plugin's Connectors tab and sign in at trade-book.ai. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card.
+The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card.
 
 ## What Claude can and can't do
 
 Once connected, Claude can read your trading accounts, copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
 
-Claude can't open, change or close a trade, connect a broker account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees your broker sign-in details. A copy that is on goes on copying its leader's trades, the way you set it up.
+Claude can't open, change or close a trade, connect a broker account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees the access details of your broker account. A copy that is on goes on copying its leader's trades, the way you chose.
 
 ## Check a backtest
 
@@ -74,11 +74,11 @@ Is it your own EA? It can also [trade in the cloud](https://www.trade-book.ai/ea
 
 ## Help
 
-[Write to us](https://www.trade-book.ai/contact). Please never put your broker sign-in details into a message, also not into one to us.
+[Write to us](https://www.trade-book.ai/contact). Please never put the access details of a broker account into a message, also not into one to us.
 
 ## In other assistants
 
-The connector is an MT5 MCP server in the cloud, so MetaTrader doesn't have to be open. It answers as your trade-book.ai account, after you sign in, and it works in other assistants too. [How it works there](https://www.trade-book.ai/developers?utm_source=github)
+The connector is an MT5 MCP server in the cloud, so MetaTrader doesn't have to be open. It answers as your own trade-book.ai account, and it works in other assistants too. [How it works there](https://www.trade-book.ai/developers?utm_source=github)
 
 ## Risk
 

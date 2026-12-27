@@ -37,15 +37,15 @@ Prices come only from `get_pricing` and `calculate_subscription`, never from mem
 ## 4. Start
 
 - **To try it:** `get_setup_url` with the `goal` practice. It opens two accounts with virtual money and copies trades from one to the other. No broker account and no card.
-- **With their own accounts:** `get_setup_url` with the `goal` own. They enter their broker sign-in details on TradeBook's website and nowhere else. `list_brokers` finds the exact name of a broker's server.
+- **With their own accounts:** `get_setup_url` with the `goal` own. They enter the access details of the broker account on TradeBook's website and nowhere else. `list_brokers` finds the exact name of a broker's server.
 
-Never ask for broker sign-in details. If somebody pastes them, don't repeat them, and tell them to change them at the broker.
+Never ask for the access details of a broker account. If somebody pastes them, don't repeat them, and tell them to change them at the broker.
 
 You can't connect an account or start a new copy yourself. Give them the page and say what they will see there.
 
 ## 5. Check it
 
-Once it is set up, call `list_my_accounts` and `list_my_copies`. Say who copies whom, in which size, and whether both accounts are connected. Trades that were open before the copy began are not copied by themselves.
+Once the copy is on, call `list_my_accounts` and `list_my_copies`. Say who copies whom, in which size, and whether both accounts are connected. Trades that were open before the copy began are not copied by themselves.
 
 ## If the TradeBook tools are missing
 
