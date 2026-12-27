@@ -1,7 +1,7 @@
 {
   "name": "tradebook",
   "displayName": "TradeBook for MetaTrader 5",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Check an MT5 Strategy Tester report for what it does not say, and use a trade-book.ai account from Claude: copy trades between MetaTrader 5 accounts, look at signals and their backtests, pause and resume copies.",
   "author": { "name": "trade-book.ai", "url": "https://www.trade-book.ai" },
   "homepage": "https://www.trade-book.ai/developers",

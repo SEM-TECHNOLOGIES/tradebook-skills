@@ -1,6 +1,22 @@
-# MetaTrader 5 tools for AI assistants
+# MT5 MCP server in the cloud, and two skills for AI assistants
 
-Two skills for Claude, Codex, Cursor and other assistants, from [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme):
+Connect MetaTrader 5 to Claude, ChatGPT or Cursor without a PC. [trade-book.ai](https://www.trade-book.ai/?utm_source=github&utm_medium=readme) keeps your MT5 account connected in the cloud. Your assistant reads its balance, open trades and history, and pauses your copies. It never sees your broker password and never places a trade.
+
+## Connect MetaTrader 5 to Claude
+
+1. [Make an account](https://www.trade-book.ai/signup?utm_source=github&utm_medium=readme) and connect your MT5 account there: broker, account number, password. Or [start with two practice accounts](https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=readme): virtual money, no broker login.
+2. Open [trade-book.ai in Claude's connector directory](https://claude.ai/directory/connectors/trade-book-ai) and press **Connect**. It is listed there as a Community connector.
+3. Sign in, then ask: "Show the history of my account as a chart."
+
+[Step by step, with what it can and can't do](https://www.trade-book.ai/guides/connect-mt5-to-claude?utm_source=github&utm_medium=readme)
+
+- **Claude Code:** `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`, then `/mcp` to sign in.
+- **ChatGPT:** with developer mode on, create an app for `https://www.trade-book.ai/mcp/chatgpt` with OAuth.
+- **Cursor and any other MCP client:** copy [`.mcp.json`](.mcp.json) or point it at `https://www.trade-book.ai/mcp`.
+
+## Two skills
+
+For Claude, Codex, Cursor and other assistants:
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
@@ -44,7 +60,7 @@ What it looks at:
 
 The same check with a chart runs in the browser at [trade-book.ai/mt5-backtest-analyzer](https://www.trade-book.ai/mt5-backtest-analyzer?utm_source=github&utm_medium=readme). The file stays on your computer there too.
 
-## Install
+## Install the skills
 
 **Claude Code**
 
@@ -57,12 +73,6 @@ The same check with a chart runs in the browser at [trade-book.ai/mt5-backtest-a
 ```bash
 npx skills add SEM-TECHNOLOGIES/tradebook-skills
 ```
-
-**Claude on the web and in the app.** For your trade-book.ai account, add a custom connector with the address `https://www.trade-book.ai/mcp` and sign in when it asks.
-
-**ChatGPT.** With developer mode on, create an app for `https://www.trade-book.ai/mcp/chatgpt` with OAuth.
-
-**Any other MCP client.** Copy [`.mcp.json`](.mcp.json) or point it at `https://www.trade-book.ai/mcp`.
 
 ## With a trade-book.ai account
 

@@ -11,12 +11,12 @@ description: Use a trade-book.ai account from an assistant - copy trades between
 
 The tools come from the MCP server `https://www.trade-book.ai/mcp` (Streamable HTTP, sign-in by OAuth). If they are not in your tool list, tell the user how to connect, then stop:
 
-- **Claude:** add a custom connector with that address, and sign in when it asks.
+- **Claude:** open https://claude.ai/directory/connectors/trade-book-ai, press Connect, and sign in when it asks.
 - **Claude Code:** `claude mcp add --transport http tradebook https://www.trade-book.ai/mcp`, then `/mcp` to sign in.
 - **Another MCP client:** point it at that address. It finds the sign-in by itself (OAuth 2.1, PKCE, dynamic registration).
 - **A program of one's own:** a key from Settings, API and AI on the site, sent as `Authorization: Bearer`.
 
-No account yet: https://www.trade-book.ai/signup?utm_source=github&utm_medium=skill (the first live account is free for 7 days, without a card).
+No account yet: https://www.trade-book.ai/signup?utm_source=github&utm_medium=skill (the first live account starts with free days, without a card). To try it with virtual money and no broker login: https://www.trade-book.ai/signup?start=practice&utm_source=github&utm_medium=skill
 
 ## Tools
 
@@ -27,8 +27,9 @@ No account yet: https://www.trade-book.ai/signup?utm_source=github&utm_medium=sk
 | `get_pricing`, `calculate_subscription` | Today's prices and trial, and the total for a number of accounts |
 | `simulate_copy` | What a follower would trade for a leader's trade under a sizing rule |
 | `calculate_lot_size` | The lot size at which a stop a given distance away loses a given share of a balance |
-| `list_signals`, `get_signal_tests` | The published signals with their accounts' own results, and a signal's EA at every risk level in a backtest |
+| `list_signals`, `find_signals`, `get_signal_tests` | The published signals with their accounts' own results, a short quiz to choose three of them, and a signal's EA at every risk level in a backtest |
 | `get_my_account`, `list_my_accounts`, `list_my_copies`, `get_activity` | The user's own balance, trading accounts, copies and latest events |
+| `get_account_history` | One of the user's own accounts as a chart: growth day by day, its months, the deepest fall |
 | `get_analysis` | The analysis of one of the user's accounts, or of a signal (that part is Premium) |
 | `set_copy_mode` | Pause or resume a copy, or let it only manage its open trades. Only with an app or key that may act |
 | `get_setup_url`, `get_site_link` | The page where the person connects an account, follows a signal, adds funds or buys Premium |
@@ -39,7 +40,7 @@ No account yet: https://www.trade-book.ai/signup?utm_source=github&utm_medium=sk
 2. **Follow a signal.** `list_signals`: show every one that fits what they asked for, the account's own results first, then the backtest. About risk: `get_signal_tests` for the one they name. They choose. Then `get_site_link`.
 3. **Run my EA without a VPS of my own.** `search_docs`, `get_pricing`, then `get_setup_url`.
 4. **How big should this trade be?** `calculate_lot_size`.
-5. **How are my accounts?** `list_my_accounts`, `list_my_copies`, and `get_activity` for what happened.
+5. **How are my accounts?** `list_my_accounts`, `list_my_copies`, `get_account_history` for a chart of one, and `get_activity` for what happened.
 6. **Is my EA's backtest any good?** The skill `mt5-backtest-check` in this repository. It needs no account.
 
 ## Rules
