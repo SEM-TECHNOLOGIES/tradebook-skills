@@ -1,8 +1,8 @@
 {
   "name": "tradebook",
   "displayName": "TradeBook - Copy Trading for MT5",
-  "version": "1.2.8",
-  "description": "Copy trading for MetaTrader 5. A forex trade copier in the cloud: copy trades between MT5 trading accounts at any broker, each in its own size. Also inside: a lot size calculator (position size calculator) for forex, gold and indices, a trading journal from your MT5 history, prop firm rules on copying for FTMO and others, an MT5 backtest check for your Expert Advisor (EA), forex signals to compare, your open trades, and a chart of your trading performance. Claude places no trade itself.",
+  "version": "1.2.9",
+  "description": "Copy trading for MetaTrader 5. A forex trade copier in the cloud: copy trades between MT5 trading accounts at any broker, each in its own size. Inside: a lot size calculator (position size calculator) for forex, gold and indices, a trading journal from your MT5 history, a weekly trading report, prop firm rules on copying for FTMO and others, an MT5 backtest check for your Expert Advisor (EA), forex signals to compare, your open trades and your trading performance. Claude places no trade itself.",
   "author": { "name": "SEM Technologies LLC" },
   "homepage": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
   "license": "MIT",
@@ -10,5 +10,5 @@
   "supportUrl": "https://www.trade-book.ai/contact",
   "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
   "termsOfServiceUrl": "https://www.trade-book.ai/terms",
-  "keywords": ["copy trading", "trade copier", "mt5", "metatrader 5", "forex", "lot size", "position size calculator", "trading journal", "prop firm", "trading signals", "backtest", "expert advisor"]
+  "keywords": ["copy trading", "trade copier", "mt5", "metatrader 5", "forex", "lot size", "position size calculator", "trading journal", "trading report", "prop firm", "trading signals", "backtest", "expert advisor"]
 }

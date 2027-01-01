@@ -21,7 +21,7 @@ An account that isn't connected shows what was open when it was last read: name 
 
 Call `list_closed_trades` with the `account_id` and the `days` they ask about. `sort` puts the best, the worst or the largest first, `market` keeps to one symbol. The totals in the answer count every trade of the period, not only the listed ones, so take them as they are: how many won, the average win and loss, and the profit factor. The times are those of the broker's server.
 
-For the habits behind the trades, use the skill forex-trading-journal.
+For the habits behind the trades, use the skill forex-trading-journal. For a week beside the one before it, or a report that comes every week, use the skill weekly-trading-report.
 
 ## Performance
 

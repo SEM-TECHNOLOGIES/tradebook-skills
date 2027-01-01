@@ -25,6 +25,7 @@ With your trade-book.ai account:
 
 - "What do I have open right now, and what does it come to if every stop is hit?"
 - "Start a journal from my trades of the last 30 days."
+- "Show me how my accounts did in the last 7 days, and do that every Monday at 9 am."
 - "Show how my leading account did this year, with its deepest fall."
 - "Did my copies miss a trade today, and why?"
 - "Pause the copy into my prop firm account."
@@ -40,6 +41,7 @@ With your trade-book.ai account:
 | mt5-backtest-report-check | Reads a Strategy Tester report and says what the tester doesn't | No |
 | mt5-trade-copier | Plans who leads, who follows and what each account would trade | Only to start copying |
 | compare-copy-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
+| weekly-trading-report | Shows the last 7 days of each account beside the 7 days before, what was not copied and what needs you. On a paid Claude plan it can come every week by itself | Yes |
 | trading-account-review | Shows your open and closed trades and your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
 The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card. Most signals can be copied there for free.
