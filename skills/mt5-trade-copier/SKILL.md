@@ -36,7 +36,7 @@ Prices come only from `get_pricing` and `calculate_subscription`, never from mem
 
 ## 4. Start
 
-- **To try it:** `get_setup_url` with the `goal` practice. It opens two accounts with virtual money and copies trades from one to the other. No broker account and no card.
+- **To try it:** `get_setup_url` with the `goal` practice. It opens two accounts with virtual money and copies trades from one to the other. No broker account and no card. Most of the published signals can be copied there for free as well.
 - **With their own accounts:** `get_setup_url` with the `goal` own. They enter the access details of the broker account on TradeBook's website and nowhere else. `list_brokers` finds the exact name of a broker's server.
 
 Never ask for the access details of a broker account. If somebody pastes them, don't repeat them, and tell them to change them at the broker.

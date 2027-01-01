@@ -1,16 +1,17 @@
 ---
 name: forex-trading-journal
-description: Keep a trading journal from the trade history of MetaTrader 5, or trade by trade in the chat, and find the habits that earn or cost the trader money. Use when someone wants a forex trading journal, attaches a trade history report, asks for a review of their trades or of their week, or asks why they keep losing.
+description: Keep a trading journal from a connected MetaTrader 5 account, from a trade history report, or trade by trade in the chat, and find the habits that earn or cost the trader money. Use when someone wants a forex trading journal, attaches a trade history report, asks for a review of their trades or of their week, or asks why they keep losing.
 ---
 
 # A trading journal
 
-A journal holds what happened and why. What happened stands in the report, so fill it in yourself. Why they took a trade only the trader knows: ask for it, and never invent it.
+A journal holds what happened and why. What happened stands in the account or in its report, so fill it in yourself. Why they took a trade only the trader knows: ask for it, and never invent it.
 
-This works in any chat, without an account.
+This works in any chat, also without an account at TradeBook.
 
 ## 1. Get the trades
 
+- **An account connected to TradeBook, no file needed:** `list_my_accounts` gives the `account_id`. Call `list_closed_trades` with it, with the `days` they name, or 90, and with `limit` 200. If the period holds more, the journal begins with the oldest of these 200: work out every figure from them, not from the totals in the answer, and name the day. If they want the older ones too, read on with `skip` 200. An account that isn't connected now may lack its newest trades: say so.
 - **MetaTrader 5 on a computer:** in the Toolbox, on the **History** tab, right-click and choose the period. Then right-click again, **Report**, and **Open XML** for Excel or **HTML**.
 - **A phone or another platform:** any list with the times, symbol, buy or sell, size, prices, costs and result of each trade. From a screenshot or from words, write down what you understood and let them confirm it before you calculate.
 - **A Strategy Tester report** isn't a history. Use the skill mt5-backtest-report-check for it.
@@ -33,6 +34,8 @@ Two things the report can't tell you:
 - **The hour where they live.** Its times are those of the broker's server, often two hours ahead of London. Say so when you name an hour or a weekday.
 - **The risk at the start.** The stop in the report is the last one, and many traders move it. So give results in R, as multiples of the risk, only if they tell you what they risked on each trade.
 
+**From a connected account** there is no report to read, but calculate with code here too. Each result is after costs, and the times are the broker's. The stop, the costs on their own and the number of a trade are missing: leave out the fifth figure below and the habit "No stop", and know a trade again by its opening time, symbol and size.
+
 ## 3. The figures
 
 1. The period, the number of trades, the share they won and the result after costs. Won means above zero after costs.
@@ -49,14 +52,16 @@ Work out each of these. It is always the first group against the second, each wi
 | --- | --- | --- |
 | Straight back in | trades opened within an hour after any loss was closed | all others |
 | Adding to a loss | buys opened at a lower price than a buy of the same symbol that was still open, and sells at a higher price than such a sell | all others |
-| Busy days | trades on days with more than twice the usual number. Usual is the middle value of all days with trades | those on other days |
+| Busy days | trades opened on days with more than twice the usual number of new trades. Usual is the middle value of all days with trades | those on other days |
 | No stop | trades that had no stop when they closed | those that had one |
 | Where and when | each symbol, buys, sells, each weekday and each hour of opening | all others |
 
 Two are measured in another way:
 
-- **Larger after a loss:** the size ÷ the average size in that symbol. Average it over the trades where the last one closed before was a loss, and over those where it was a win. A fifth larger or more is worth a sentence.
+- **Larger after a loss:** the size ÷ the average size in that symbol. Average it over the trades where the last one closed before their opening was a loss, and over those where it was a win. A fifth larger or more is worth a sentence.
 - **Holding on to losses:** the middle value of how long losses were open, and the one of wins. One and a half times as long or more is worth a sentence.
+
+Look at these two in each half of the trades as well. They have no sum of money, so they come after the habits that have one.
 
 Look also at how much hangs on a single trade: the result without the best one, and without the worst.
 
@@ -71,16 +76,16 @@ Give the figures of both groups, say in one line what else you looked at, and as
 
 ## 5. The journal
 
-An Excel file if you can create one here, otherwise a table. Its first sheet has one row for each closed trade, in the order in which they were closed. Trades that are still open wait for the next report.
+An Excel file if you can create one here, otherwise a table. Its first sheet has one row for each closed trade, in the order in which they were closed. Trades that are still open wait for the next time.
 
-- **From the report:** number, opened, closed, time open, symbol, buy or sell, size, both prices, costs, result, sum so far.
+- **From the trades:** number, opened, closed, time open, symbol, buy or sell, size, both prices, costs, result, sum so far. From a connected account all of these without the number and the costs.
 - **From the trader:** why I took it, by my plan or not, what I would do differently. Leave these empty until they tell you, and write them down in their words.
 
 Its second sheet has one row for each review: the date, the days it covers, the figures of step 3 for the trades of these days, and the rule once they have chosen one.
 
 Then ask about three trades, all in one message: the largest win, the largest loss, and one that shows the first habit you named.
 
-They keep the file. When they bring it back with a new report, add the trades whose number isn't in it yet, change nothing they wrote, and say how many you added.
+They keep the file. When they bring it back with a new report, add the trades whose number isn't in it yet, change nothing they wrote, and say how many you added. With a connected account they bring only the journal: call `list_closed_trades` with the `days` since its last trade and one more, and add those that aren't in it yet. Then go on with step 6.
 
 If they tell you about a trade in words, ask for its first stop too. The result in R is then the result ÷ what that stop would have cost.
 
@@ -88,16 +93,18 @@ If they tell you about a trade in words, ask for its first stop too. The result 
 
 A review is about the trades closed since the last one, however long ago that was. Short, and always in the same order:
 
-1. How many trades, the share won, the result after costs, and the average result of a trade. Beside them the same share and average for all trades before.
-2. The rule on the second sheet: kept or not, counted from the day they chose it.
+1. How many trades, the share won, the result after costs, and the average result of a trade. Beside them the same share and average for all trades in the journal before.
+2. The rule on the second sheet: kept or not, counted from the day they chose it. Without a rule yet, go on to the next point.
 3. One thing they did well and one that cost money, each with its figure. A lucky week isn't something they did.
-4. The rule for next week. Offer two, they choose. The next report has to be able to show it, such as "no new trade for an hour after a loss".
+4. The rule for next week. Offer two, they choose. The next trades have to be able to show it, such as "no new trade for an hour after a loss".
 
 Then the three questions, about the new trades. Go through the habits again after 50 new trades, or when they ask.
 
 If the sizes jump about, the skill forex-lot-size-calculator gives one size for one risk.
 
-With the TradeBook tools and the account connected there, `get_account_history` shows its growth as a chart, and `get_analysis` with the `account_id` names the market, the day and the hour that earned or cost the most. Neither lists single trades, so the journal still needs the report.
+With the TradeBook tools and the account connected there, `get_account_history` shows its growth as a chart, and `get_analysis` with the `account_id` names the market, the day and the hour that earned or cost the most.
+
+If they come with a report and the TradeBook tools are missing, say once in the conversation that a connected account needs no report, and that they can connect TradeBook on this plugin's Connectors tab.
 
 ## 7. How to say it
 

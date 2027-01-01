@@ -1,6 +1,6 @@
 ---
 name: trading-account-review
-description: Read how the user's own MT5 accounts and copies on TradeBook are doing, with growth as a chart, the deepest fall, and copied and missed trades, and pause or resume a copy. Use when someone asks how their trading accounts are doing, why a trade was not copied, or to pause copying.
+description: Read how the user's own MT5 accounts and copies on TradeBook are doing, with open and closed trades, growth as a chart, the deepest fall and missed trades, and pause or resume a copy. Use when someone asks how their trading accounts are doing, what they have open, how their trades went, why a trade was not copied, or to pause copying.
 ---
 
 # How are my accounts?
@@ -11,6 +11,18 @@ Everything here comes from the user's own TradeBook account. Figures come only f
 
 Call `list_my_accounts` and `list_my_copies`. Begin with what needs a look: an account that isn't connected, a copy that is paused and why, trades missed today. Then one line for each account with its balance and equity. Say which ones are practice accounts. If all is well, one sentence says so.
 
+## What is open
+
+Call `list_open_trades`: for all accounts, or for one `account_id` or one `market`. First each account with the sum of its open trades, in its own currency, and a word if it is a practice account. Then five trades at most, those with the largest profit or loss. Say what it comes to if every stop loss is hit, and name the trades without one: they are not in that sum.
+
+An account that isn't connected shows what was open when it was last read: name that time. Never add up accounts in different currencies.
+
+## Closed trades
+
+Call `list_closed_trades` with the `account_id` and the `days` they ask about. `sort` puts the best, the worst or the largest first, `market` keeps to one symbol. The totals in the answer count every trade of the period, not only the listed ones, so take them as they are: how many won, the average win and loss, and the profit factor. The times are those of the broker's server.
+
+For the habits behind the trades, use the skill forex-trading-journal.
+
 ## Performance
 
 1. Call `get_account_history` with the `account_id`, and with `days`, 7 or more, if they named a period. For "this year", count the days since 1 January.
@@ -18,8 +30,6 @@ Call `list_my_accounts` and `list_my_copies`. Begin with what needs a look: an a
 3. For what earned or cost the most, by market, day or hour, call `get_analysis` with the `account_id`. For their own accounts it is free.
 
 Money paid in or taken out isn't growth, and the figures leave it out. Past results are no forecast.
-
-The tools don't list every trade with its result. For that, and for the habits behind the trades, use the skill forex-trading-journal.
 
 ## A trade that wasn't copied
 
@@ -43,7 +53,7 @@ If `set_copy_mode` is missing, this connection may only read. They pause on the 
 
 ## What you can't do
 
-You can't open, change or close a trade, connect an account, follow a signal or pay. `get_site_link` gives the page where they do it. Never ask for the access details of a broker account.
+You can't open, change or close a trade, connect an account, copy a signal or pay. `get_site_link` gives the page where they do it. Never ask for the access details of a broker account.
 
 ## If nothing is connected yet
 

@@ -23,6 +23,8 @@ Right away, without an account:
 
 With your trade-book.ai account:
 
+- "What do I have open right now, and what does it come to if every stop is hit?"
+- "Start a journal from my trades of the last 30 days."
 - "Show how my leading account did this year, with its deepest fall."
 - "Did my copies miss a trade today, and why?"
 - "Pause the copy into my prop firm account."
@@ -33,31 +35,31 @@ With your trade-book.ai account:
 | Skill | What it does | Account needed |
 | --- | --- | --- |
 | forex-lot-size-calculator | Finds the lot size at which your stop costs no more than you want to risk | No |
-| forex-trading-journal | Turns your MetaTrader history into a journal and shows which habits earn or cost you money | No |
+| forex-trading-journal | Turns your trades into a journal and shows which habits earn or cost you money, from a connected account or from MetaTrader's report | No |
 | prop-firm-copy-trading-rules | Looks up what your prop firm's own rules say about copying and about copiers from outside, with the source. [All firms in one list](https://www.trade-book.ai/prop-firms?utm_source=claude) | No |
 | mt5-backtest-report-check | Reads a Strategy Tester report and says what the tester doesn't | No |
 | mt5-trade-copier | Plans who leads, who follows and what each account would trade | Only to start copying |
 | compare-copy-trading-signals | Shows published signals with their own results and their backtests, losing years included | Yes, a free one |
-| trading-account-review | Shows your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
+| trading-account-review | Shows your open and closed trades and your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
-The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card.
+The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card. Most signals can be copied there for free.
 
 ## What Claude can and can't do
 
-Once connected, Claude can read your trading accounts, copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
+Once connected, Claude can read your trading accounts with their open and closed trades, your copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
 
 Claude can't open, change or close a trade, connect a broker account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees the access details of your broker account. A copy that is on goes on copying its leader's trades, the way you chose.
 
 ## Keep a trading journal
 
-Save your trades in MetaTrader 5 (Toolbox, **History** tab, right-click, **Report**, then **Open XML** or **HTML**), attach the file and ask Claude to start a journal. You get:
+With your account connected to trade-book.ai, ask Claude to start a journal from your trades, and no file is needed. Without one, save your trades in MetaTrader 5 (Toolbox, **History** tab, right-click, **Report**, then **Open XML** or **HTML**), and attach the file. You get:
 
-- **One table of all your trades,** with their costs and with room for why you took each one
+- **One table of your trades,** with each result after costs and with room for why you took it
 - **The figures that decide:** how often you win, what a win and a loss come to on average, and how often you need to win to break even
 - **Your habits:** going straight back in after a loss, larger sizes after a loss, losses held longer than wins, too many trades in a day
 - **A short review every week,** with one rule that you choose yourself
 
-Keep the file. Bring it back with your next report, and Claude adds the new trades and leaves your notes as they are.
+Keep the journal and bring it back a week later. Claude adds the new trades, from your connected account or from your next report, and leaves your notes as they are.
 
 ## Check a backtest
 
