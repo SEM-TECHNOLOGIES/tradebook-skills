@@ -44,7 +44,7 @@ With your trade-book.ai account:
 | weekly-trading-report | Shows the last 7 days of each account beside the 7 days before, what was not copied and what needs you. On a paid Claude plan it can come every week by itself | Yes |
 | trading-account-review | Shows your open and closed trades and your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
-The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker, no card. Most signals can be copied there for free.
+The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker, no card. Most signals can be copied there too, free for 7 days.
 
 ## What Claude can and can't do
 

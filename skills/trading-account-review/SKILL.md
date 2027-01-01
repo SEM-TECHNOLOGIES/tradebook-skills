@@ -15,6 +15,8 @@ Call `list_my_accounts` and `list_my_copies`. Begin with what needs a look: an a
 
 Call `list_open_trades`: for all accounts, or for one `account_id` or one `market`. First each account with the sum of its open trades, in its own currency, and a word if it is a practice account. Then five trades at most, those with the largest profit or loss. Say what it comes to if every stop loss is hit, and name the trades without one: they are not in that sum.
 
+A signal that is tried for free in a practice account shows less: its open trades come without market, direction, size and prices. Say that they are open and what they have earned or cost so far, and that the rest is shown once the signal has closed them. They don't count as trades without a stop loss, and you don't guess their market.
+
 An account that isn't connected shows what was open when it was last read: name that time. Never add up accounts in different currencies.
 
 ## Closed trades
@@ -27,7 +29,7 @@ For the habits behind the trades, use the skill forex-trading-journal. For a wee
 
 1. Call `get_account_history` with the `account_id`, and with `days`, 7 or more, if they named a period. For "this year", count the days since 1 January.
 2. Where the app shows the chart, don't repeat it as a table. Name the gain together with the deepest fall and the period: never one without the other.
-3. For what earned or cost the most, by market, day or hour, call `get_analysis` with the `account_id`. For their own accounts it is free.
+3. For which markets earned or cost the most, call `get_analysis` with the `account_id`. For their own accounts it is free.
 
 Money paid in or taken out isn't growth, and the figures leave it out. Past results are no forecast.
 
