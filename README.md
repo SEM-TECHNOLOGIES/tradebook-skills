@@ -44,13 +44,13 @@ With your trade-book.ai account:
 | weekly-trading-report | Shows the last 7 days of each account beside the 7 days before, what was not copied and what needs you. On a paid Claude plan it can come every week by itself | Yes |
 | trading-account-review | Shows your open and closed trades and your accounts as a chart, finds missed trades, pauses and resumes copies | Yes |
 
-The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker account, no card. Most signals can be copied there for free.
+The plugin also brings the TradeBook connector: press **Connect** on the plugin's Connectors tab. No account yet? [Start with two practice accounts](https://www.trade-book.ai/signup?start=practice): virtual money, no broker, no card. Most signals can be copied there for free.
 
 ## What Claude can and can't do
 
 Once connected, Claude can read your trading accounts with their open and closed trades, your copies, activity and history, the published signals, and the help pages and prices of trade-book.ai. After your yes it can pause a copy, resume it, or let it manage its open trades only. You can also connect it for reading only.
 
-Claude can't open, change or close a trade, connect a broker account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees the access details of your broker account. A copy that is on goes on copying its leader's trades, the way you chose.
+Claude can't open, change or close a trade, connect an MT5 account, follow a signal or pay. You do that yourself on trade-book.ai, and Claude never sees the access details of your MT5 account. A copy that is on goes on copying its leader's trades, the way you chose.
 
 ## Keep a trading journal
 
@@ -91,7 +91,7 @@ Is it your own EA? It can also [trade in the cloud](https://www.trade-book.ai/ea
 
 ## Help
 
-[Write to us](https://www.trade-book.ai/contact). Please never put the access details of a broker account into a message, not even into one to us.
+[Write to us](https://www.trade-book.ai/contact). Please never put the access details of an MT5 account into a message, not even into one to us.
 
 ## An MCP server for MT5 copy trading
 

@@ -53,7 +53,7 @@ If `set_copy_mode` is missing, this connection may only read. They pause on the 
 
 ## What you can't do
 
-You can't open, change or close a trade, connect an account, copy a signal or pay. `get_site_link` gives the page where they do it. Never ask for the access details of a broker account.
+You can't open, change or close a trade, connect an account, copy a signal or pay. `get_site_link` gives the page where they do it. Never ask for the access details of an MT5 account.
 
 ## If nothing is connected yet
 
