@@ -1,0 +1,29 @@
+{
+  "name": "tradebook-prop-firm-rules",
+  "displayName": "Prop Firm Rules for Forex Trading by TradeBook",
+  "version": "1.0.0",
+  "description": "Prop firm rules for forex trading, looked up at the source: do FTMO, FundingPips, FundedNext, The5ers and others allow copy trading, a trade copier or an Expert Advisor (EA)? For the risk management of a funded account, a prop firm drawdown calculator: daily loss limit, static or trailing maximum loss, open trades counted. And a prop firm challenge test: how many challenges the MetaTrader 5 (MT5) backtest of your EA would have passed. Not connected with any prop firm. Claude places no trade.",
+  "author": {
+    "name": "SEM Technologies LLC"
+  },
+  "homepage": "https://www.trade-book.ai/prop-firms",
+  "license": "MIT",
+  "documentationUrl": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
+  "supportUrl": "https://www.trade-book.ai/contact",
+  "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
+  "termsOfServiceUrl": "https://www.trade-book.ai/terms",
+  "keywords": [
+    "prop firm",
+    "prop firm rules",
+    "prop firm challenge",
+    "funded account",
+    "daily loss limit",
+    "maximum drawdown",
+    "trailing drawdown",
+    "copy trading",
+    "trade copier",
+    "expert advisor",
+    "mt5",
+    "forex"
+  ]
+}

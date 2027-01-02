@@ -1,0 +1,28 @@
+{
+  "name": "tradebook-forex-trading-journal",
+  "displayName": "Forex Trading Journal for MetaTrader 5 by TradeBook",
+  "version": "1.0.0",
+  "description": "A forex trading journal from your MetaTrader 5 history or a connected MT5 account. Claude fills in every trade with its costs, finds the habits that earn or cost you money, and asks why you took the trade. With it come a weekly trading report, your performance beside the week before, and a trading plan on one page: entries, risk management and when to stop for the day, in rules you can check. Also for gold, indices and prop firms. Claude gives no advice to buy or sell and places no trade.",
+  "author": {
+    "name": "SEM Technologies LLC"
+  },
+  "homepage": "https://www.trade-book.ai/mt5-trading-journal",
+  "license": "MIT",
+  "documentationUrl": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
+  "supportUrl": "https://www.trade-book.ai/contact",
+  "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
+  "termsOfServiceUrl": "https://www.trade-book.ai/terms",
+  "keywords": [
+    "trading journal",
+    "forex trading journal",
+    "mt5 trading journal",
+    "trade history",
+    "trading report",
+    "trading plan",
+    "trading habits",
+    "trading psychology",
+    "mt5",
+    "metatrader 5",
+    "forex"
+  ]
+}

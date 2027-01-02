@@ -1,0 +1,30 @@
+{
+  "name": "tradebook-backtest-check",
+  "displayName": "Expert Advisor Backtest Check for MetaTrader 5 by TradeBook",
+  "version": "1.0.0",
+  "description": "A backtest check for MetaTrader 5. Attach the report of the MT5 Strategy Tester, and Claude looks for what it does not say by itself: prices made up from bars, losses hidden in open trades, a handful of lucky trades, missing costs, sizes no broker fills. It compares several Expert Advisors (EA) over the same years, says whether they lose together, and shows you how to backtest a forex trading strategy written as a trading bot in MQL5. Works without an account. No forecast and no promise.",
+  "author": {
+    "name": "SEM Technologies LLC"
+  },
+  "homepage": "https://www.trade-book.ai/mt5-backtest-analyzer",
+  "license": "MIT",
+  "documentationUrl": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
+  "supportUrl": "https://www.trade-book.ai/contact",
+  "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
+  "termsOfServiceUrl": "https://www.trade-book.ai/terms",
+  "keywords": [
+    "backtest",
+    "mt5 backtest",
+    "strategy tester",
+    "backtest report",
+    "expert advisor",
+    "ea",
+    "trading bot",
+    "mql5",
+    "overfitting",
+    "forward test",
+    "metatrader 5",
+    "mt5",
+    "forex"
+  ]
+}

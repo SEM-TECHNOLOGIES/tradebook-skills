@@ -1,0 +1,29 @@
+{
+  "name": "tradebook-forex-lot-size-calculator",
+  "displayName": "Forex Lot Size Calculator for MT5 by TradeBook",
+  "version": "1.0.0",
+  "description": "A forex lot size calculator for MetaTrader 5 (MT5), also for gold (XAUUSD), silver, oil and indices. Tell Claude your balance, your risk and your stop loss. You get the lot size and what the stop costs, in the currency of your account. More for risk management in forex trading: a pips calculator, a position size calculator, a forex margin calculator with leverage and stop out, and what a row of losing trades does at your risk per trade. Works without an account. Claude places no trade.",
+  "author": {
+    "name": "SEM Technologies LLC"
+  },
+  "homepage": "https://www.trade-book.ai/guides/lot-size-for-copied-trades",
+  "license": "MIT",
+  "documentationUrl": "https://www.trade-book.ai/guides/connect-mt5-to-claude",
+  "supportUrl": "https://www.trade-book.ai/contact",
+  "privacyPolicyUrl": "https://www.trade-book.ai/privacy",
+  "termsOfServiceUrl": "https://www.trade-book.ai/terms",
+  "keywords": [
+    "lot size calculator",
+    "forex lot size calculator",
+    "position size calculator",
+    "gold lot size",
+    "xauusd",
+    "margin calculator",
+    "risk per trade",
+    "pips calculator",
+    "pips",
+    "mt5",
+    "metatrader 5",
+    "forex"
+  ]
+}
